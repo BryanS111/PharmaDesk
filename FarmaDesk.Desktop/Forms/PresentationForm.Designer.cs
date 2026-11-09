@@ -43,13 +43,13 @@
             btnGuardar = new Button();
             btnNuevo = new Button();
             dataGrid_Presentacion = new DataGridView();
-            label6 = new Label();
             ID = new DataGridViewTextBoxColumn();
             Presentacion = new DataGridViewTextBoxColumn();
             Categoria = new DataGridViewTextBoxColumn();
             PVenta = new DataGridViewTextBoxColumn();
             Unidades = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
+            label6 = new Label();
             ((System.ComponentModel.ISupportInitialize)numUnidades).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGrid_Presentacion).BeginInit();
             SuspendLayout();
@@ -74,6 +74,7 @@
             // 
             // txtProducto
             // 
+            txtProducto.DropDownStyle = ComboBoxStyle.DropDownList;
             txtProducto.Location = new Point(50, 76);
             txtProducto.Margin = new Padding(2);
             txtProducto.Name = "txtProducto";
@@ -124,6 +125,7 @@
             // 
             // cmbEstado
             // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(50, 202);
             cmbEstado.Margin = new Padding(2);
@@ -179,15 +181,58 @@
             // 
             // dataGrid_Presentacion
             // 
+            dataGrid_Presentacion.AllowUserToAddRows = false;
+            dataGrid_Presentacion.AllowUserToDeleteRows = false;
             dataGrid_Presentacion.BackgroundColor = Color.White;
             dataGrid_Presentacion.BorderStyle = BorderStyle.None;
             dataGrid_Presentacion.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGrid_Presentacion.Columns.AddRange(new DataGridViewColumn[] { ID, Presentacion, Categoria, PVenta, Unidades, Estado });
             dataGrid_Presentacion.Location = new Point(26, 275);
             dataGrid_Presentacion.Name = "dataGrid_Presentacion";
+            dataGrid_Presentacion.ReadOnly = true;
+            dataGrid_Presentacion.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGrid_Presentacion.Size = new Size(892, 249);
             dataGrid_Presentacion.TabIndex = 24;
             dataGrid_Presentacion.CellContentClick += dataGridView1_CellContentClick;
+            // 
+            // ID
+            // 
+            ID.HeaderText = "Id";
+            ID.Name = "ID";
+            ID.ReadOnly = true;
+            // 
+            // Presentacion
+            // 
+            Presentacion.HeaderText = "Presentacion";
+            Presentacion.Name = "Presentacion";
+            Presentacion.ReadOnly = true;
+            Presentacion.Width = 250;
+            // 
+            // Categoria
+            // 
+            Categoria.HeaderText = "Categoria";
+            Categoria.Name = "Categoria";
+            Categoria.ReadOnly = true;
+            Categoria.Width = 200;
+            // 
+            // PVenta
+            // 
+            PVenta.HeaderText = "Precio Venta";
+            PVenta.Name = "PVenta";
+            PVenta.ReadOnly = true;
+            // 
+            // Unidades
+            // 
+            Unidades.HeaderText = "Unidades";
+            Unidades.Name = "Unidades";
+            Unidades.ReadOnly = true;
+            Unidades.Width = 90;
+            // 
+            // Estado
+            // 
+            Estado.HeaderText = "Estado";
+            Estado.Name = "Estado";
+            Estado.ReadOnly = true;
             // 
             // label6
             // 
@@ -198,39 +243,6 @@
             label6.Size = new Size(321, 30);
             label6.TabIndex = 43;
             label6.Text = "GESTIÓN DE PRESENTACIONES";
-            // 
-            // ID
-            // 
-            ID.HeaderText = "Id";
-            ID.Name = "ID";
-            // 
-            // Presentacion
-            // 
-            Presentacion.HeaderText = "Presentacion";
-            Presentacion.Name = "Presentacion";
-            Presentacion.Width = 250;
-            // 
-            // Categoria
-            // 
-            Categoria.HeaderText = "Categoria";
-            Categoria.Name = "Categoria";
-            Categoria.Width = 200;
-            // 
-            // PVenta
-            // 
-            PVenta.HeaderText = "Precio Venta";
-            PVenta.Name = "PVenta";
-            // 
-            // Unidades
-            // 
-            Unidades.HeaderText = "Unidades";
-            Unidades.Name = "Unidades";
-            Unidades.Width = 90;
-            // 
-            // Estado
-            // 
-            Estado.HeaderText = "Estado";
-            Estado.Name = "Estado";
             // 
             // PresentationForm
             // 

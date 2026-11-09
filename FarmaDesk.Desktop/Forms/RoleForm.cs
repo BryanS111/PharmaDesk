@@ -15,18 +15,53 @@ namespace FarmaDesk.Desktop.Forms
     public partial class RoleForm : Form
     {
         private readonly RoleRepository _services;
+        private readonly EstadoRepository _servicesEstado;
         List<Role> _listRoles;
         private int _idSeleccionado = 0;
 
-        public RoleForm(RoleRepository repo)
+        public RoleForm(RoleRepository repo, EstadoRepository repoEstado)
         {
             InitializeComponent();
+            Load -= RoleForm_Load;
+            Load += RoleForm_Load;
             _services = repo;
+            _servicesEstado = repoEstado;
+
+            dataGrid_Rol.CellContentClick -= dataGrid_Rol_CellContentClick;
+            dataGrid_Rol.CellClick -= dataGrid_Rol_CellContentClick;
+            dataGrid_Rol.CellClick += dataGrid_Rol_CellContentClick;
+        }
+
+        private static string MensajeReal(Exception ex)
+        {
+            Exception inner = ex;
+            while (inner.InnerException != null) inner = inner.InnerException;
+            return inner.Message;
         }
 
         private void RoleForm_Load(object sender, EventArgs e)
         {
-            UpdateGrid();
+            try
+            {
+                LoadStates();
+                UpdateGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(MensajeReal(ex), "Error al cargar roles",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void LoadStates()
+        {
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbEstado.DataSource = _servicesEstado.GetAll()
+                .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)
+                .ToList();
+            cmbEstado.DisplayMember = "Estado";
+            cmbEstado.ValueMember = "ID_Estado";
+            cmbEstado.SelectedValue = EstadoIds.Activo;
         }
 
         private void UpdateGrid()
@@ -39,7 +74,7 @@ namespace FarmaDesk.Desktop.Forms
                              Id = x.ID_Rol,
                              Rol = x.Rol,
                              Descripcion = x.Descripcion,
-                             Estado = x.Estado.Estado
+                             Estado = x.Estado?.Estado ?? string.Empty
                          }).ToList();
 
             dataGrid_Rol.DataSource = query;
@@ -50,6 +85,7 @@ namespace FarmaDesk.Desktop.Forms
             _idSeleccionado = 0;
             txtRol.Clear();
             textDescripcion.Clear();
+            cmbEstado.SelectedValue = EstadoIds.Activo;
             dataGrid_Rol.ClearSelection();
             txtRol.Focus();
         }
@@ -59,6 +95,7 @@ namespace FarmaDesk.Desktop.Forms
             _idSeleccionado = 0;
             txtRol.Clear();
             textDescripcion.Clear();
+            cmbEstado.SelectedValue = EstadoIds.Activo;
             txtRol.Focus();
         }
 
@@ -66,12 +103,30 @@ namespace FarmaDesk.Desktop.Forms
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(txtRol.Text))
+                {
+                    MessageBox.Show("El nombre del rol es obligatorio.", "Validación",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtRol.Focus();
+                    return;
+                }
+
+                if (cmbEstado.SelectedValue == null)
+                {
+                    MessageBox.Show("Seleccione un estado.", "Validación",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
+
                 if (_idSeleccionado == 0)
                 {
                     var rol = new Role
                     {
                         Rol = txtRol.Text.Trim(),
-                        Descripcion = string.IsNullOrWhiteSpace(textDescripcion.Text) ? null : textDescripcion.Text.Trim()
+                        Descripcion = string.IsNullOrWhiteSpace(textDescripcion.Text) ? null : textDescripcion.Text.Trim(),
+                        ID_Estado = idEstado
                     };
 
                     _services.Insert(rol);
@@ -88,6 +143,7 @@ namespace FarmaDesk.Desktop.Forms
 
                     rol.Rol = txtRol.Text.Trim();
                     rol.Descripcion = string.IsNullOrWhiteSpace(textDescripcion.Text) ? null : textDescripcion.Text.Trim();
+                    rol.ID_Estado = idEstado;
 
                     _services.Update(rol);
                     MessageBox.Show("Rol actualizado correctamente.");
@@ -98,7 +154,8 @@ namespace FarmaDesk.Desktop.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(MensajeReal(ex), "No se pudo guardar el rol",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -128,10 +185,13 @@ namespace FarmaDesk.Desktop.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(MensajeReal(ex), "No se pudo desactivar el rol",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
+        // Se mantiene el nombre original porque el diseñador lo referencia;
+        // en el constructor se enlaza a CellClick.
         private void dataGrid_Rol_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -144,6 +204,7 @@ namespace FarmaDesk.Desktop.Forms
 
             txtRol.Text = rol.Rol;
             textDescripcion.Text = rol.Descripcion ?? "";
+            cmbEstado.SelectedValue = rol.ID_Estado;
         }
 
         private void txtRol_TextChanged(object sender, EventArgs e)

@@ -29,9 +29,6 @@
         private void InitializeComponent()
         {
             dataGrid_Rol = new DataGridView();
-            Id = new DataGridViewTextBoxColumn();
-            Rol = new DataGridViewTextBoxColumn();
-            Descripcion = new DataGridViewTextBoxColumn();
             btnEliminar = new Button();
             btnLimpiar = new Button();
             btnGuardar = new Button();
@@ -41,41 +38,30 @@
             label4 = new Label();
             label3 = new Label();
             label6 = new Label();
+            cmbEstado = new ComboBox();
+            label7 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGrid_Rol).BeginInit();
             SuspendLayout();
             // 
             // dataGrid_Rol
             // 
+            dataGrid_Rol.AllowUserToAddRows = false;
+            dataGrid_Rol.AllowUserToDeleteRows = false;
             dataGrid_Rol.BackgroundColor = Color.White;
             dataGrid_Rol.BorderStyle = BorderStyle.None;
             dataGrid_Rol.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGrid_Rol.Columns.AddRange(new DataGridViewColumn[] { Id, Rol, Descripcion });
             dataGrid_Rol.Location = new Point(106, 213);
             dataGrid_Rol.Name = "dataGrid_Rol";
+            dataGrid_Rol.ReadOnly = true;
+            dataGrid_Rol.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGrid_Rol.Size = new Size(708, 214);
             dataGrid_Rol.TabIndex = 30;
             dataGrid_Rol.CellContentClick += dataGrid_Rol_CellContentClick;
             // 
-            // Id
-            // 
-            Id.HeaderText = "Id";
-            Id.Name = "Id";
-            // 
-            // Rol
-            // 
-            Rol.HeaderText = "Rol";
-            Rol.Name = "Rol";
-            Rol.Width = 200;
-            // 
-            // Descripcion
-            // 
-            Descripcion.HeaderText = "Descripcion";
-            Descripcion.Name = "Descripcion";
-            // 
             // btnEliminar
             // 
             btnEliminar.ForeColor = Color.Black;
-            btnEliminar.Location = new Point(761, 136);
+            btnEliminar.Location = new Point(830, 12);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(75, 23);
             btnEliminar.TabIndex = 29;
@@ -85,7 +71,7 @@
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(761, 83);
+            btnLimpiar.Location = new Point(790, 82);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(75, 23);
             btnLimpiar.TabIndex = 28;
@@ -95,7 +81,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(652, 136);
+            btnGuardar.Location = new Point(790, 136);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(75, 23);
             btnGuardar.TabIndex = 27;
@@ -105,7 +91,7 @@
             // 
             // btnNuevo
             // 
-            btnNuevo.Location = new Point(652, 82);
+            btnNuevo.Location = new Point(644, 82);
             btnNuevo.Name = "btnNuevo";
             btnNuevo.Size = new Size(75, 23);
             btnNuevo.TabIndex = 26;
@@ -159,11 +145,33 @@
             label6.TabIndex = 44;
             label6.Text = "GESTIÓN DE ROLES";
             // 
+            // cmbEstado
+            // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbEstado.FormattingEnabled = true;
+            cmbEstado.Location = new Point(630, 136);
+            cmbEstado.Margin = new Padding(2);
+            cmbEstado.Name = "cmbEstado";
+            cmbEstado.Size = new Size(126, 23);
+            cmbEstado.TabIndex = 46;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(630, 119);
+            label7.Margin = new Padding(2, 0, 2, 0);
+            label7.Name = "label7";
+            label7.Size = new Size(53, 15);
+            label7.TabIndex = 45;
+            label7.Text = "ESTADO:";
+            // 
             // RoleForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(917, 526);
+            Controls.Add(cmbEstado);
+            Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(dataGrid_Rol);
             Controls.Add(btnEliminar);
@@ -192,9 +200,8 @@
         private TextBox txtRol;
         private Label label4;
         private Label label3;
-        private DataGridViewTextBoxColumn Id;
-        private DataGridViewTextBoxColumn Rol;
-        private DataGridViewTextBoxColumn Descripcion;
         private Label label6;
+        private ComboBox cmbEstado;
+        private Label label7;
     }
 }

@@ -23,9 +23,20 @@ public partial class CashRegisterForms : Form
     }
     private void LoadUsers()
     {
-        try { using var db = CreateContext(); cmbUsuario.DataSource = new CashRegisterRepository(db).GetUsers(); cmbUsuario.DisplayMember = nameof(User.Nombre); cmbUsuario.ValueMember = nameof(User.ID_Usuario); cmbUsuario.SelectedValue = currentUserId; }
+        try
+        {
+            using var db = CreateContext();
+            var usuarioActual = new CashRegisterRepository(db).GetUsers()
+                .Where(u => u.ID_Usuario == currentUserId)
+                .ToList();
+
+            cmbUsuario.DataSource = usuarioActual;
+            cmbUsuario.DisplayMember = nameof(User.Nombre);
+            cmbUsuario.ValueMember = nameof(User.ID_Usuario);
+            cmbUsuario.SelectedValue = currentUserId;
+        }
         catch (Exception ex) { ShowError(ex); }
-    }
+    } 
     private void LoadCashRegisters()
     {
         try { using var db = CreateContext(); dgvProductos.DataSource = new CashRegisterRepository(db).GetAll().Select(c => new CashRow(c.ID_Caja, c.User.Nombre, c.Fecha_Apertura, c.Fecha_Cierre, c.Monto_Inicial, c.Monto_Final, c.Estado.Estado, c.ID_Usuario)).ToList(); }
@@ -66,6 +77,11 @@ public partial class CashRegisterForms : Form
     private static void ShowError(Exception ex) => MessageBox.Show(ex.GetBaseException().Message, "Caja", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
     private void CashRegisterForms_Load(object sender, EventArgs e)
+    {
+
+    }
+
+    private void cmbUsuario_SelectedIndexChanged(object sender, EventArgs e)
     {
 
     }

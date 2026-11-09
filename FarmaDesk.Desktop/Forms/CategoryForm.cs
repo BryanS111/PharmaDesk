@@ -41,7 +41,10 @@ namespace FarmaDesk.Desktop.Forms
 
         private void LoadStates()
         {
-            cmbEstado.DataSource = stateRepository.GetAll();
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbEstado.DataSource = stateRepository.GetAll()
+                .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)
+                .ToList();
             cmbEstado.DisplayMember = nameof(EstadoEntity.Estado);
             cmbEstado.ValueMember = nameof(EstadoEntity.ID_Estado);
             cmbEstado.SelectedValue = EstadoIds.Activo;
@@ -165,6 +168,11 @@ namespace FarmaDesk.Desktop.Forms
         }
 
         private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }

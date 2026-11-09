@@ -35,6 +35,7 @@
             Telefono = new DataGridViewTextBoxColumn();
             Documento = new DataGridViewTextBoxColumn();
             Direccion = new DataGridViewTextBoxColumn();
+            Estado = new DataGridViewTextBoxColumn();
             btnEliminar = new Button();
             btnLimpiar = new Button();
             btnGuardar = new Button();
@@ -52,18 +53,21 @@
             label6 = new Label();
             cmbEstado = new ComboBox();
             label7 = new Label();
-            Estado = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dataGrid_Presentacion).BeginInit();
             SuspendLayout();
             // 
             // dataGrid_Presentacion
             // 
+            dataGrid_Presentacion.AllowUserToAddRows = false;
+            dataGrid_Presentacion.AllowUserToDeleteRows = false;
             dataGrid_Presentacion.BackgroundColor = Color.White;
             dataGrid_Presentacion.BorderStyle = BorderStyle.None;
             dataGrid_Presentacion.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGrid_Presentacion.Columns.AddRange(new DataGridViewColumn[] { ID, Nombre, Apellido, Telefono, Documento, Direccion, Estado });
             dataGrid_Presentacion.Location = new Point(18, 312);
             dataGrid_Presentacion.Name = "dataGrid_Presentacion";
+            dataGrid_Presentacion.ReadOnly = true;
+            dataGrid_Presentacion.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGrid_Presentacion.Size = new Size(892, 249);
             dataGrid_Presentacion.TabIndex = 39;
             // 
@@ -71,31 +75,43 @@
             // 
             ID.HeaderText = "Id";
             ID.Name = "ID";
+            ID.ReadOnly = true;
             // 
             // Nombre
             // 
             Nombre.HeaderText = "Nombre";
             Nombre.Name = "Nombre";
+            Nombre.ReadOnly = true;
             // 
             // Apellido
             // 
             Apellido.HeaderText = "Apellido";
             Apellido.Name = "Apellido";
+            Apellido.ReadOnly = true;
             // 
             // Telefono
             // 
             Telefono.HeaderText = "Telefono";
             Telefono.Name = "Telefono";
+            Telefono.ReadOnly = true;
             // 
             // Documento
             // 
             Documento.HeaderText = "Documento";
             Documento.Name = "Documento";
+            Documento.ReadOnly = true;
             // 
             // Direccion
             // 
             Direccion.HeaderText = "Direccion";
             Direccion.Name = "Direccion";
+            Direccion.ReadOnly = true;
+            // 
+            // Estado
+            // 
+            Estado.HeaderText = "Estado";
+            Estado.Name = "Estado";
+            Estado.ReadOnly = true;
             // 
             // btnEliminar
             // 
@@ -156,7 +172,7 @@
             label4.AutoSize = true;
             label4.Location = new Point(39, 124);
             label4.Name = "label4";
-            label4.Size = new Size(52, 15);
+            label4.Size = new Size(53, 15);
             label4.TabIndex = 31;
             label4.Text = "Telefono";
             // 
@@ -248,11 +264,6 @@
             label7.Size = new Size(42, 15);
             label7.TabIndex = 43;
             label7.Text = "Estado";
-            // 
-            // Estado
-            // 
-            Estado.HeaderText = "Estado";
-            Estado.Name = "Estado";
             // 
             // CustomerForm
             // 

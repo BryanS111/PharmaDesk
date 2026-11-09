@@ -46,15 +46,20 @@ namespace FarmaDesk.Desktop.Forms
 
         private void UsuariosForm_Load_1(object sender, EventArgs e)
         {
+            cmbRol.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+
             cmbRol.DataSource = _servicesRol.GetAll();
             cmbRol.DisplayMember = "Rol";
             cmbRol.ValueMember = "ID_Rol";
-            cmbRol.SelectedIndex = -1;
+            cmbRol.SelectedIndex = EstadoIds.Activo;
 
-            cmbEstado.DataSource = _servicesEstado.GetAll();
+            cmbEstado.DataSource = _servicesEstado.GetAll()
+                .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)
+                .ToList();
             cmbEstado.DisplayMember = "Estado";
             cmbEstado.ValueMember = "ID_Estado";
-            cmbEstado.SelectedIndex = -1;
+            cmbEstado.SelectedValue = EstadoIds.Activo;
 
             UpdateGrid();
         }

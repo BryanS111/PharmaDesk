@@ -97,7 +97,7 @@
             label3.Location = new Point(33, 172);
             label3.Margin = new Padding(2, 0, 2, 0);
             label3.Name = "label3";
-            label3.Size = new Size(72, 15);
+            label3.Size = new Size(73, 15);
             label3.TabIndex = 4;
             label3.Text = "CATEGORIA:";
             label3.Click += label3_Click;
@@ -117,7 +117,7 @@
             label4.Location = new Point(246, 172);
             label4.Margin = new Padding(2, 0, 2, 0);
             label4.Name = "label4";
-            label4.Size = new Size(170, 15);
+            label4.Size = new Size(171, 15);
             label4.TabIndex = 6;
             label4.Text = "HUMBRAL DE STOCK MINIMO:";
             // 
@@ -135,12 +135,13 @@
             label7.Location = new Point(468, 26);
             label7.Margin = new Padding(2, 0, 2, 0);
             label7.Name = "label7";
-            label7.Size = new Size(52, 15);
+            label7.Size = new Size(53, 15);
             label7.TabIndex = 12;
             label7.Text = "ESTADO:";
             // 
             // cmbEstado
             // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(468, 43);
             cmbEstado.Margin = new Padding(2);
@@ -184,6 +185,7 @@
             btnGuardar.TabIndex = 17;
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.Click += btnGuardar_Click_1;
             // 
             // btnLimpiar
             // 
@@ -206,12 +208,16 @@
             // 
             // dgvProductos
             // 
+            dgvProductos.AllowUserToAddRows = false;
+            dgvProductos.AllowUserToDeleteRows = false;
             dgvProductos.BackgroundColor = Color.White;
             dgvProductos.BorderStyle = BorderStyle.None;
             dgvProductos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvProductos.Columns.AddRange(new DataGridViewColumn[] { ID, Nombre, Categoria, Stock });
             dgvProductos.Location = new Point(33, 287);
             dgvProductos.Name = "dgvProductos";
+            dgvProductos.ReadOnly = true;
+            dgvProductos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvProductos.Size = new Size(787, 249);
             dgvProductos.TabIndex = 20;
             // 
@@ -219,23 +225,27 @@
             // 
             ID.HeaderText = "Id";
             ID.Name = "ID";
+            ID.ReadOnly = true;
             // 
             // Nombre
             // 
             Nombre.HeaderText = "Nombre";
             Nombre.Name = "Nombre";
+            Nombre.ReadOnly = true;
             Nombre.Width = 250;
             // 
             // Categoria
             // 
             Categoria.HeaderText = "Categoria";
             Categoria.Name = "Categoria";
+            Categoria.ReadOnly = true;
             Categoria.Width = 200;
             // 
             // Stock
             // 
             Stock.HeaderText = "Stock";
             Stock.Name = "Stock";
+            Stock.ReadOnly = true;
             Stock.Width = 90;
             // 
             // ProductForm

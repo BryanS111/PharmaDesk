@@ -40,10 +40,10 @@
             Id = new DataGridViewTextBoxColumn();
             Categoria = new DataGridViewTextBoxColumn();
             Descripcion = new DataGridViewTextBoxColumn();
+            Estado = new DataGridViewTextBoxColumn();
             label1 = new Label();
             cmbEstado = new ComboBox();
             label2 = new Label();
-            Estado = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dataGrid_Categoria).BeginInit();
             SuspendLayout();
             // 
@@ -120,12 +120,16 @@
             // 
             // dataGrid_Categoria
             // 
+            dataGrid_Categoria.AllowUserToAddRows = false;
+            dataGrid_Categoria.AllowUserToDeleteRows = false;
             dataGrid_Categoria.BackgroundColor = Color.White;
             dataGrid_Categoria.BorderStyle = BorderStyle.None;
             dataGrid_Categoria.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGrid_Categoria.Columns.AddRange(new DataGridViewColumn[] { Id, Categoria, Descripcion, Estado });
             dataGrid_Categoria.Location = new Point(101, 229);
             dataGrid_Categoria.Name = "dataGrid_Categoria";
+            dataGrid_Categoria.ReadOnly = true;
+            dataGrid_Categoria.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGrid_Categoria.Size = new Size(708, 214);
             dataGrid_Categoria.TabIndex = 21;
             // 
@@ -133,17 +137,26 @@
             // 
             Id.HeaderText = "Id";
             Id.Name = "Id";
+            Id.ReadOnly = true;
             // 
             // Categoria
             // 
             Categoria.HeaderText = "Categoria";
             Categoria.Name = "Categoria";
+            Categoria.ReadOnly = true;
             Categoria.Width = 200;
             // 
             // Descripcion
             // 
             Descripcion.HeaderText = "Descripcion";
             Descripcion.Name = "Descripcion";
+            Descripcion.ReadOnly = true;
+            // 
+            // Estado
+            // 
+            Estado.HeaderText = "Estado";
+            Estado.Name = "Estado";
+            Estado.ReadOnly = true;
             // 
             // label1
             // 
@@ -158,12 +171,14 @@
             // 
             // cmbEstado
             // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(203, 187);
             cmbEstado.Margin = new Padding(2);
             cmbEstado.Name = "cmbEstado";
             cmbEstado.Size = new Size(154, 23);
             cmbEstado.TabIndex = 24;
+            cmbEstado.SelectedIndexChanged += cmbEstado_SelectedIndexChanged;
             // 
             // label2
             // 
@@ -174,11 +189,6 @@
             label2.Size = new Size(42, 15);
             label2.TabIndex = 23;
             label2.Text = "Estado";
-            // 
-            // Estado
-            // 
-            Estado.HeaderText = "Estado";
-            Estado.Name = "Estado";
             // 
             // CategoryForm
             // 

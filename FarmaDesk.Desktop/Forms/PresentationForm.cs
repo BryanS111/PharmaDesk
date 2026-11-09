@@ -41,13 +41,18 @@ public partial class PresentationForm : Form
         txtProducto.ValueMember = nameof(ProductoEntity.ID_Producto);
     }
 
-    private void LoadStates()
-    {
-        cmbEstado.DataSource = stateRepository.GetAll();
+   
+        private void LoadStates()
+        {
+        cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbEstado.DataSource = stateRepository.GetAll()
+            .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)
+            .ToList();
         cmbEstado.DisplayMember = nameof(EstadoEntity.Estado);
         cmbEstado.ValueMember = nameof(EstadoEntity.ID_Estado);
         cmbEstado.SelectedValue = EstadoIds.Activo;
-    }
+          }
+    
 
     private void LoadPresentations()
     {

@@ -47,7 +47,9 @@ public partial class ProductForm : Form
 
     private void LoadStates()
     {
-        cmbEstado.DataSource = stateRepository.GetAll();
+        cmbEstado.DataSource = stateRepository.GetAll()
+            .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)
+            .ToList();
         cmbEstado.DisplayMember = nameof(EstadoEntity.Estado);
         cmbEstado.ValueMember = nameof(EstadoEntity.ID_Estado);
         cmbEstado.SelectedValue = EstadoIds.Activo;
@@ -135,7 +137,12 @@ public partial class ProductForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "No se pudo guardar el producto", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            Exception inner = ex;
+            while (inner.InnerException != null)
+                inner = inner.InnerException;
+
+            MessageBox.Show(inner.Message, "No se pudo guardar el producto",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -171,6 +178,11 @@ public partial class ProductForm : Form
     }
 
     private void ProductForm_Load_1(object sender, EventArgs e)
+    {
+
+    }
+
+    private void btnGuardar_Click_1(object sender, EventArgs e)
     {
 
     }

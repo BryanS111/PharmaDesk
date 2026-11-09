@@ -39,12 +39,6 @@
             txtClave = new TextBox();
             label5 = new Label();
             dgvUsuarios = new DataGridView();
-            ID = new DataGridViewTextBoxColumn();
-            Nombre = new DataGridViewTextBoxColumn();
-            Categoria = new DataGridViewTextBoxColumn();
-            PVenta = new DataGridViewTextBoxColumn();
-            Stock = new DataGridViewTextBoxColumn();
-            Clave = new DataGridViewTextBoxColumn();
             btnLimpiar = new Button();
             btnGuardar = new Button();
             btnNuevo = new Button();
@@ -112,6 +106,7 @@
             // 
             // cmbEstado
             // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(233, 90);
             cmbEstado.Margin = new Padding(2);
@@ -126,7 +121,7 @@
             label4.Location = new Point(233, 74);
             label4.Margin = new Padding(2, 0, 2, 0);
             label4.Name = "label4";
-            label4.Size = new Size(52, 15);
+            label4.Size = new Size(53, 15);
             label4.TabIndex = 8;
             label4.Text = "ESTADO:";
             // 
@@ -151,48 +146,18 @@
             // 
             // dgvUsuarios
             // 
+            dgvUsuarios.AllowUserToAddRows = false;
+            dgvUsuarios.AllowUserToDeleteRows = false;
             dgvUsuarios.BackgroundColor = Color.White;
             dgvUsuarios.BorderStyle = BorderStyle.None;
             dgvUsuarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { ID, Nombre, Categoria, PVenta, Stock, Clave });
             dgvUsuarios.Location = new Point(21, 176);
             dgvUsuarios.Name = "dgvUsuarios";
+            dgvUsuarios.ReadOnly = true;
+            dgvUsuarios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvUsuarios.Size = new Size(887, 249);
             dgvUsuarios.TabIndex = 25;
             dgvUsuarios.CellContentClick += dgvUsuarios_CellContentClick;
-            // 
-            // ID
-            // 
-            ID.HeaderText = "Id";
-            ID.Name = "ID";
-            // 
-            // Nombre
-            // 
-            Nombre.HeaderText = "Nombre";
-            Nombre.Name = "Nombre";
-            Nombre.Width = 250;
-            // 
-            // Categoria
-            // 
-            Categoria.HeaderText = "Usuario";
-            Categoria.Name = "Categoria";
-            Categoria.Width = 200;
-            // 
-            // PVenta
-            // 
-            PVenta.HeaderText = "Rol";
-            PVenta.Name = "PVenta";
-            // 
-            // Stock
-            // 
-            Stock.HeaderText = "Estado";
-            Stock.Name = "Stock";
-            Stock.Width = 90;
-            // 
-            // Clave
-            // 
-            Clave.HeaderText = "Clave";
-            Clave.Name = "Clave";
             // 
             // btnLimpiar
             // 
@@ -276,12 +241,6 @@
         private TextBox txtClave;
         private Label label5;
         private DataGridView dgvUsuarios;
-        private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn Nombre;
-        private DataGridViewTextBoxColumn Categoria;
-        private DataGridViewTextBoxColumn PVenta;
-        private DataGridViewTextBoxColumn Stock;
-        private DataGridViewTextBoxColumn Clave;
         private Button btnLimpiar;
         private Button btnGuardar;
         private Button btnNuevo;

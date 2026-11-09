@@ -61,12 +61,16 @@
             // 
             // dataGrid_Proveedor
             // 
+            dataGrid_Proveedor.AllowUserToAddRows = false;
+            dataGrid_Proveedor.AllowUserToDeleteRows = false;
             dataGrid_Proveedor.BackgroundColor = Color.White;
             dataGrid_Proveedor.BorderStyle = BorderStyle.None;
             dataGrid_Proveedor.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGrid_Proveedor.Columns.AddRange(new DataGridViewColumn[] { ID, Proveedor, Telefono, Direccion, Correo, Estado, NIT, NRC });
             dataGrid_Proveedor.Location = new Point(40, 288);
             dataGrid_Proveedor.Name = "dataGrid_Proveedor";
+            dataGrid_Proveedor.ReadOnly = true;
+            dataGrid_Proveedor.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGrid_Proveedor.Size = new Size(853, 249);
             dataGrid_Proveedor.TabIndex = 41;
             // 
@@ -74,41 +78,49 @@
             // 
             ID.HeaderText = "Id";
             ID.Name = "ID";
+            ID.ReadOnly = true;
             // 
             // Proveedor
             // 
             Proveedor.HeaderText = "Proveedor";
             Proveedor.Name = "Proveedor";
+            Proveedor.ReadOnly = true;
             // 
             // Telefono
             // 
             Telefono.HeaderText = "Teléfono";
             Telefono.Name = "Telefono";
+            Telefono.ReadOnly = true;
             // 
             // Direccion
             // 
             Direccion.HeaderText = "Dirección";
             Direccion.Name = "Direccion";
+            Direccion.ReadOnly = true;
             // 
             // Correo
             // 
             Correo.HeaderText = "Corro";
             Correo.Name = "Correo";
+            Correo.ReadOnly = true;
             // 
             // Estado
             // 
             Estado.HeaderText = "Estado";
             Estado.Name = "Estado";
+            Estado.ReadOnly = true;
             // 
             // NIT
             // 
             NIT.HeaderText = "NIT";
             NIT.Name = "NIT";
+            NIT.ReadOnly = true;
             // 
             // NRC
             // 
             NRC.HeaderText = "NRC";
             NRC.Name = "NRC";
+            NRC.ReadOnly = true;
             // 
             // btnEliminar
             // 
@@ -172,7 +184,7 @@
             label7.Location = new Point(565, 57);
             label7.Margin = new Padding(2, 0, 2, 0);
             label7.Name = "label7";
-            label7.Size = new Size(52, 15);
+            label7.Size = new Size(53, 15);
             label7.TabIndex = 33;
             label7.Text = "Teléfono";
             // 
@@ -218,7 +230,7 @@
             label3.Location = new Point(80, 203);
             label3.Margin = new Padding(2, 0, 2, 0);
             label3.Name = "label3";
-            label3.Size = new Size(25, 15);
+            label3.Size = new Size(26, 15);
             label3.TabIndex = 25;
             label3.Text = "NIT";
             // 
