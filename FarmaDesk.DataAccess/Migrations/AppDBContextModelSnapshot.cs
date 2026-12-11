@@ -285,6 +285,18 @@ namespace FarmaDesk.DataAccess.Migrations
                             ID_Estado = 2,
                             Descripcion = "Registro deshabilitado",
                             Estado = "Inactivo"
+                        },
+                        new
+                        {
+                            ID_Estado = 3,
+                            Descripcion = "Caja abierta",
+                            Estado = "Abierta"
+                        },
+                        new
+                        {
+                            ID_Estado = 4,
+                            Descripcion = "Caja cerrada",
+                            Estado = "Cerrada"
                         });
                 });
 

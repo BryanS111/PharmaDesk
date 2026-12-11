@@ -38,7 +38,7 @@ public class MainForm : Form
         var sales = new ToolStripMenuItem("Ventas");
         sales.DropDownItems.Add("Clientes", null, (_, _) => OpenForm(new CustomerForm()));
         sales.DropDownItems.Add("Caja", null, (_, _) => OpenForm(new CashRegisterForms(currentUser.ID_Usuario)));
-        sales.DropDownItems.Add("Ventas prÃ³ximamente", null, (_, _) => ShowComingSoon("El mÃ³dulo de ventas estarÃ¡ disponible prÃ³ximamente."));
+        sales.DropDownItems.Add("Registrar venta", null, (_, _) => OpenForm(new VentasForm(currentUser.ID_Usuario)));
 
         var purchases = new ToolStripMenuItem("Compras");
         purchases.DropDownItems.Add("Proveedores", null, (_, _) => OpenForm(new SupplierForm()));
