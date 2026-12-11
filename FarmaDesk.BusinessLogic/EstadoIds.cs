@@ -1,4 +1,4 @@
-namespace FarmaDesk.BusinessLogic;
+﻿namespace FarmaDesk.BusinessLogic;
 
 public static class EstadoIds
 {
