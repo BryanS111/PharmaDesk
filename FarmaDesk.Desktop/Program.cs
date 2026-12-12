@@ -36,6 +36,7 @@ namespace FarmaDesk.Desktop
             services.AddScoped<SupplierRepository>();
             services.AddScoped<CustomerRepository>();
             services.AddScoped<RoleRepository>();
+            services.AddScoped<DashboardRepository>();
             services.AddTransient<CategoryForm>();
             services.AddTransient<ProductForm>();
             services.AddTransient<PresentationForm>();
