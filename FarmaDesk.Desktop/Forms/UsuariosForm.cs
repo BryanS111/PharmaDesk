@@ -49,10 +49,12 @@ namespace FarmaDesk.Desktop.Forms
             cmbRol.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            cmbRol.DataSource = _servicesRol.GetAll();
+            var roles = _servicesRol.GetAll();
+            cmbRol.DataSource = roles;
             cmbRol.DisplayMember = "Rol";
             cmbRol.ValueMember = "ID_Rol";
-            cmbRol.SelectedIndex = EstadoIds.Activo;
+            if (roles.Count > 0)
+                cmbRol.SelectedIndex = 0;
 
             cmbEstado.DataSource = _servicesEstado.GetAll()
                 .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)

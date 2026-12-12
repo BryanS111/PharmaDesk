@@ -46,6 +46,10 @@ namespace FarmaDesk.Desktop
             services.AddScoped<UserRepository>();
 
             using var serviceProvider = services.BuildServiceProvider();
+            using (var scope = serviceProvider.CreateScope())
+            {
+                DatabaseInitializer.Initialize(scope.ServiceProvider.GetRequiredService<AppDBContext>());
+            }
             Application.Run(serviceProvider.GetRequiredService<login>());
         }
     }
