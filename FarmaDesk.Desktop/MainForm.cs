@@ -1,4 +1,6 @@
 ﻿using FarmaDesk.Desktop.Forms;
+using FarmaDesk.BusinessLogic;
+using FarmaDesk.DataAccess;
 using FarmaDesk.Desktop.Forms.Productos;
 using FarmaDesk.Entity;
 using Microsoft.Extensions.DependencyInjection;
@@ -74,19 +76,67 @@ public class MainForm : Form
         dashboardPanel.Controls.Clear();
         dashboardPanel.Dock = DockStyle.Fill;
 
+        DashboardSummary? summaryData = null;
+        string? loadError = null;
+        try
+        {
+            using var context = new AppDBContextFactory().CreateDbContext([]);
+            summaryData = new DashboardRepository(context).GetSummary(currentUser.ID_Usuario, DateTime.Now);
+        }
+        catch (Exception ex)
+        {
+            loadError = ex.GetBaseException().Message;
+        }
+
         var title = new Label { Text = "Dashboard", AutoSize = true, Location = new Point(10, 10) };
         var description = new Label { Text = "Resumen general de PharmaDesk", AutoSize = true, Location = new Point(10, 45) };
 
-        var summary = new GroupBox { Text = "Resumen", Location = new Point(10, 80), Size = new Size(500, 150) };
-        summary.Controls.Add(new Label { Text = "Total vendido hoy: $0.00", AutoSize = true, Location = new Point(20, 30) });
-        summary.Controls.Add(new Label { Text = "Productos registrados: 0", AutoSize = true, Location = new Point(20, 60) });
-        summary.Controls.Add(new Label { Text = "Productos con stock bajo: 0", AutoSize = true, Location = new Point(20, 90) });
-        summary.Controls.Add(new Label { Text = "Estado de caja: Cerrada", AutoSize = true, Location = new Point(20, 120) });
+        var summary = new GroupBox { Text = "Resumen", Location = new Point(10, 80), Size = new Size(500, 180) };
+        summary.Controls.Add(new Label
+        {
+            Text = $"Total vendido hoy: {summaryData?.TotalSalesToday.ToString("C2") ?? "No disponible"}",
+            AutoSize = true,
+            Location = new Point(20, 30)
+        });
+        summary.Controls.Add(new Label
+        {
+            Text = $"Productos registrados: {summaryData?.ActiveProductCount.ToString() ?? "No disponible"}",
+            AutoSize = true,
+            Location = new Point(20, 60)
+        });
+        summary.Controls.Add(new Label
+        {
+            Text = $"Productos con stock bajo: {summaryData?.LowStockProductCount.ToString() ?? "No disponible"}",
+            AutoSize = true,
+            Location = new Point(20, 90)
+        });
+        summary.Controls.Add(new Label
+        {
+            Text = $"Estado de caja: {(summaryData is null ? "No disponible" : summaryData.HasOpenCashRegister ? "Abierta" : "Cerrada")}",
+            AutoSize = true,
+            Location = new Point(20, 120)
+        });
+        var refreshButton = new Button { Text = "Actualizar", AutoSize = true, Location = new Point(20, 145) };
+        refreshButton.Click += (_, _) => ShowDashboard();
+        summary.Controls.Add(refreshButton);
 
-        var alerts = new GroupBox { Text = "Alertas del sistema", Location = new Point(10, 250), Size = new Size(500, 140) };
+        var alerts = new GroupBox { Text = "Alertas del sistema", Location = new Point(10, 280), Size = new Size(500, 140) };
+        var alertText = loadError is not null
+            ? $"- No se pudo cargar el resumen desde la base de datos.\n- {loadError}"
+            : string.Join(
+                "\n",
+                summaryData!.TotalSalesToday > 0
+                    ? "- Hay ventas registradas durante el día."
+                    : "- No hay ventas registradas durante el día.",
+                summaryData.LowStockProductCount > 0
+                    ? $"- Hay {summaryData.LowStockProductCount} producto(s) con stock bajo."
+                    : "- No hay productos con stock bajo.",
+                summaryData.HasOpenCashRegister
+                    ? "- La caja del usuario está abierta."
+                    : "- La caja del usuario está cerrada.");
         alerts.Controls.Add(new Label
         {
-            Text = "- No hay ventas registradas durante el día.\n- No hay productos con stock bajo.\n- La caja aún no ha sido abierta.",
+            Text = alertText,
             AutoSize = true,
             Location = new Point(20, 30)
         });
