@@ -26,10 +26,7 @@ namespace FarmaDesk.Desktop.Forms
             Load += CategoryForm_Load;
             btnNuevo.Click += btnNuevo_Click;
             btnGuardar.Click += btnGuardar_Click;
-            btnLimpiar.Click += btnLimpiar_Click;
-            btnEliminar.Click += btnEliminar_Click;
-            dataGrid_Categoria.CellClick += dataGrid_Categoria_CellClick;
-            btnEliminar.Enabled = false;
+            dataGrid_Categoria.CellContentClick += dataGrid_Categoria_CellContentClick;
         }
 
         private void CategoryForm_Load(object? sender, EventArgs e)
@@ -71,9 +68,12 @@ namespace FarmaDesk.Desktop.Forms
             dataGrid_Categoria.DataSource = categories;
         }
 
-        private void dataGrid_Categoria_CellClick(object? sender, DataGridViewCellEventArgs e)
+        private void dataGrid_Categoria_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+            var columnName = dataGrid_Categoria.Columns[e.ColumnIndex].Name;
+            if (columnName != "edit" && columnName != "delete") return;
 
             var idValue = dataGrid_Categoria.Rows[e.RowIndex].Cells[nameof(Id)].Value;
             if (idValue is null || !int.TryParse(idValue.ToString(), out var id)) return;
@@ -81,16 +81,36 @@ namespace FarmaDesk.Desktop.Forms
             var category = categoryRepository.GetById(id);
             if (category is null) return;
 
-            selectedCategoryId = category.ID_Categoria;
-            txtCategoria.Text = category.Categoria;
-            textDescripcion.Text = category.Descripcion ?? string.Empty;
-            cmbEstado.SelectedValue = category.ID_Estado;
-            btnEliminar.Enabled = true;
+            if (columnName == "edit")
+            {
+                selectedCategoryId = category.ID_Categoria;
+                txtCategoria.Text = category.Categoria;
+                textDescripcion.Text = category.Descripcion ?? string.Empty;
+                cmbEstado.SelectedValue = category.ID_Estado;
+                return;
+            }
+
+            var answer = MessageBox.Show(
+                "El registro no se eliminará físicamente. ¿Desea marcarlo como inactivo?",
+                "Confirmar borrado lógico",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (answer != DialogResult.Yes) return;
+
+            try
+            {
+                categoryRepository.Deactivate(category.ID_Categoria);
+                LoadCategories();
+                ClearForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "No se pudo desactivar la categoría", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnNuevo_Click(object? sender, EventArgs e) => ClearForm();
-
-        private void btnLimpiar_Click(object? sender, EventArgs e) => ClearForm();
 
         private void btnGuardar_Click(object? sender, EventArgs e)
         {
@@ -132,30 +152,6 @@ namespace FarmaDesk.Desktop.Forms
             }
         }
 
-        private void btnEliminar_Click(object? sender, EventArgs e)
-        {
-            if (!selectedCategoryId.HasValue) return;
-
-            var answer = MessageBox.Show(
-                "El registro no se eliminará físicamente. ¿Desea marcarlo como inactivo?",
-                "Confirmar borrado lógico",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (answer != DialogResult.Yes) return;
-
-            try
-            {
-                categoryRepository.Deactivate(selectedCategoryId.Value);
-                LoadCategories();
-                ClearForm();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "No se pudo desactivar la categoría", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
         private void ClearForm()
         {
             selectedCategoryId = null;
@@ -163,7 +159,6 @@ namespace FarmaDesk.Desktop.Forms
             textDescripcion.Clear();
             if (cmbEstado.Items.Count > 0) cmbEstado.SelectedValue = EstadoIds.Activo;
             dataGrid_Categoria.ClearSelection();
-            btnEliminar.Enabled = false;
             txtCategoria.Focus();
         }
 
