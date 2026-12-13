@@ -47,7 +47,9 @@ public class AppDBContext : DbContext
 
         modelBuilder.Entity<EstadoEntity>().HasData(
             new EstadoEntity { ID_Estado = 1, Estado = "Activo", Descripcion = "Registro disponible" },
-            new EstadoEntity { ID_Estado = 2, Estado = "Inactivo", Descripcion = "Registro deshabilitado" });
+            new EstadoEntity { ID_Estado = 2, Estado = "Inactivo", Descripcion = "Registro deshabilitado" },
+            new EstadoEntity { ID_Estado = 3, Estado = "Abierta", Descripcion = "Caja abierta" },
+            new EstadoEntity { ID_Estado = 4, Estado = "Cerrada", Descripcion = "Caja cerrada" });
 
         modelBuilder.Entity<PresentacionesEntity>().Property(p => p.Precio_Venta).HasPrecision(18, 2);
         modelBuilder.Entity<CashRegister>().Property(c => c.Monto_Inicial).HasPrecision(18, 2);

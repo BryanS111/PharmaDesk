@@ -36,6 +36,7 @@ namespace FarmaDesk.Desktop
             services.AddScoped<SupplierRepository>();
             services.AddScoped<CustomerRepository>();
             services.AddScoped<RoleRepository>();
+            services.AddScoped<DashboardRepository>();
             services.AddTransient<CategoryForm>();
             services.AddTransient<ProductForm>();
             services.AddTransient<PresentationForm>();
@@ -46,6 +47,10 @@ namespace FarmaDesk.Desktop
             services.AddScoped<UserRepository>();
 
             using var serviceProvider = services.BuildServiceProvider();
+            using (var scope = serviceProvider.CreateScope())
+            {
+                DatabaseInitializer.Initialize(scope.ServiceProvider.GetRequiredService<AppDBContext>());
+            }
             Application.Run(serviceProvider.GetRequiredService<login>());
         }
     }
