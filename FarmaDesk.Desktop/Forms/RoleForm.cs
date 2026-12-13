@@ -27,9 +27,9 @@ namespace FarmaDesk.Desktop.Forms
             _services = repo;
             _servicesEstado = repoEstado;
 
-            dataGrid_Rol.CellContentClick -= dataGrid_Rol_CellContentClick;
             dataGrid_Rol.CellClick -= dataGrid_Rol_CellContentClick;
-            dataGrid_Rol.CellClick += dataGrid_Rol_CellContentClick;
+            dataGrid_Rol.CellContentClick -= dataGrid_Rol_CellContentClick;
+            dataGrid_Rol.CellContentClick += dataGrid_Rol_CellContentClick;
         }
 
         private static string MensajeReal(Exception ex)
@@ -78,6 +78,24 @@ namespace FarmaDesk.Desktop.Forms
                          }).ToList();
 
             dataGrid_Rol.DataSource = query;
+            AgregarIconos();
+        }
+
+        private void AgregarIconos()
+        {
+            if (dataGrid_Rol.Columns.Contains("colEditar")) return;
+
+            var colEditar = new DataGridViewImageColumn();
+            colEditar.Name = "colEditar";
+            colEditar.HeaderText = "";
+            colEditar.Image = Properties.Resources.editar;
+            dataGrid_Rol.Columns.Add(colEditar);
+
+            var colEliminar = new DataGridViewImageColumn();
+            colEliminar.Name = "colEliminar";
+            colEliminar.HeaderText = "";
+            colEliminar.Image = Properties.Resources.eliminar;
+            dataGrid_Rol.Columns.Add(colEliminar);
         }
 
         private void btnNuevo_Click(object sender, EventArgs e)
@@ -190,11 +208,12 @@ namespace FarmaDesk.Desktop.Forms
             }
         }
 
-        // Se mantiene el nombre original porque el diseñador lo referencia;
-        // en el constructor se enlaza a CellClick.
         private void dataGrid_Rol_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+            var columnName = dataGrid_Rol.Columns[e.ColumnIndex].Name;
+            if (columnName != "colEditar" && columnName != "colEliminar") return;
 
             var fila = dataGrid_Rol.Rows[e.RowIndex];
             _idSeleccionado = Convert.ToInt32(fila.Cells["Id"].Value);
@@ -202,9 +221,15 @@ namespace FarmaDesk.Desktop.Forms
             var rol = _services.GetById(_idSeleccionado);
             if (rol == null) return;
 
-            txtRol.Text = rol.Rol;
-            textDescripcion.Text = rol.Descripcion ?? "";
-            cmbEstado.SelectedValue = rol.ID_Estado;
+            if (columnName == "colEditar")
+            {
+                txtRol.Text = rol.Rol;
+                textDescripcion.Text = rol.Descripcion ?? "";
+                cmbEstado.SelectedValue = rol.ID_Estado;
+                return;
+            }
+
+            btnEliminar_Click(sender, e);
         }
 
         private void txtRol_TextChanged(object sender, EventArgs e)
@@ -213,6 +238,11 @@ namespace FarmaDesk.Desktop.Forms
         }
 
         private void textDescripcion_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void RoleForm_Load_1(object sender, EventArgs e)
         {
 
         }
