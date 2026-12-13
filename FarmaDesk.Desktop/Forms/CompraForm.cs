@@ -26,6 +26,18 @@ public partial class CompraForm : Form
     {
         dgvDetalle.AutoGenerateColumns = false; dgvDetalle.AllowUserToAddRows = false; dgvDetalle.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dProducto.DataPropertyName = nameof(DetalleCompra.ProductName); dPresentacion.DataPropertyName = nameof(DetalleCompra.PresentationName); dUnidades.DataPropertyName = nameof(DetalleCompra.UnitsPerPresentation); dCantidad.DataPropertyName = nameof(DetalleCompra.Quantity); dPrecio.DataPropertyName = nameof(DetalleCompra.Price); dSubtotal.DataPropertyName = nameof(DetalleCompra.Subtotal); dPrecio.DefaultCellStyle.Format = "C2"; dSubtotal.DefaultCellStyle.Format = "C2";
+        dgvDetalle.CellContentClick += (_, args) =>
+        {
+            if (args.RowIndex < 0 || args.ColumnIndex < 0 ||
+                dgvDetalle.Columns[args.ColumnIndex].Name != "dEliminar")
+                return;
+
+            if (dgvDetalle.Rows[args.RowIndex].DataBoundItem is DetalleCompra line)
+            {
+                lines.Remove(line);
+                RefreshDetails();
+            }
+        };
         dgvCompras.AutoGenerateColumns = false; dgvCompras.AllowUserToAddRows = false; dgvCompras.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         hId.DataPropertyName = nameof(CompraResumen.ID_Compra); hProveedor.DataPropertyName = nameof(CompraResumen.Proveedor); hFecha.DataPropertyName = nameof(CompraResumen.Fecha); hTotal.DataPropertyName = nameof(CompraResumen.Total); hNotas.DataPropertyName = nameof(CompraResumen.Observaciones); hFecha.DefaultCellStyle.Format = "g"; hTotal.DefaultCellStyle.Format = "C2";
     }

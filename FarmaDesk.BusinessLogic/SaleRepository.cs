@@ -1,4 +1,4 @@
-using FarmaDesk.DataAccess;
+﻿using FarmaDesk.DataAccess;
 using FarmaDesk.Entity;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,6 +6,8 @@ namespace FarmaDesk.BusinessLogic;
 
 public sealed record SaleLineRequest(int PresentationId, int Quantity);
 public sealed record SaleProductOption(int PresentationId, string Description, decimal UnitPrice, int EquivalentUnits);
+public sealed record SaleHistoryRow(int SaleId, DateTime Date, string Customer, string User, decimal Discount, decimal Total);
+public sealed record SaleDetailRow(string Product, string Presentation, int Quantity, int TotalUnits, decimal UnitPrice, decimal Subtotal);
 
 public class SaleRepository
 {
@@ -31,6 +33,36 @@ public class SaleRepository
             presentation.Producto.Producto + " - " + presentation.Presentacion,
             presentation.Precio_Venta,
             presentation.Unidades_Equivalentes))
+        .ToList();
+
+    public List<SaleHistoryRow> GetSalesHistory() => (
+        from sale in context.Ventas.AsNoTracking()
+        join user in context.Usuarios.AsNoTracking() on sale.ID_Usuario equals user.ID_Usuario
+        join customer in context.Clientes.AsNoTracking() on sale.ID_Cliente equals (int?)customer.ID_Cliente into customerGroup
+        from customer in customerGroup.DefaultIfEmpty()
+        orderby sale.Fecha descending
+        select new SaleHistoryRow(
+            sale.ID_Venta,
+            sale.Fecha,
+            customer == null ? "Consumidor final" : customer.Nombre + " " + customer.Apellido,
+            user.Nombre,
+            sale.Descuento,
+            sale.Total))
+        .ToList();
+
+    public List<SaleDetailRow> GetSaleDetails(int saleId) => (
+        from detail in context.DetallesVentas.AsNoTracking()
+        join presentation in context.Presentaciones.AsNoTracking() on detail.ID_Presentacion equals presentation.ID_Presentacion
+        join product in context.Productos.AsNoTracking() on detail.ID_Producto equals product.ID_Producto
+        where detail.ID_Venta == saleId
+        orderby product.Producto, presentation.Presentacion
+        select new SaleDetailRow(
+            product.Producto,
+            presentation.Presentacion,
+            detail.Cantidad,
+            detail.Unidades_Totales,
+            detail.Precio_Unitario,
+            detail.Subtotal))
         .ToList();
 
     public bool HasOpenCashRegister(int userId) => context.Cajas.Any(cash =>

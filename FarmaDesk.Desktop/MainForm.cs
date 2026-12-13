@@ -2,6 +2,7 @@
 using FarmaDesk.BusinessLogic;
 using FarmaDesk.DataAccess;
 using FarmaDesk.Desktop.Forms.Productos;
+using FarmaDesk.Desktop.UI;
 using FarmaDesk.Entity;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -31,6 +32,14 @@ public class MainForm : Form
         MinimumSize = new Size(900, 600);
 
         var menu = new MenuStrip();
+        menu.Renderer = new ModernMenuRenderer();
+        menu.BackColor = Color.Transparent;
+        menu.ForeColor = Color.FromArgb(51, 65, 85);
+        menu.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+        menu.Padding = new Padding(8, 3, 8, 3);
+        menu.AutoSize = false;
+        menu.Height = 40;
+        menu.GripStyle = ToolStripGripStyle.Hidden;
 
         var inventory = new ToolStripMenuItem("Inventario");
         inventory.DropDownItems.Add("Productos", null, (_, _) => OpenForm(services.GetRequiredService<ProductForm>()));
@@ -50,6 +59,10 @@ public class MainForm : Form
         administration.DropDownItems.Add("Usuarios", null, (_, _) => OpenForm(services.GetRequiredService<UsuariosForm>()));
         administration.DropDownItems.Add("Roles", null, (_, _) => OpenForm(services.GetRequiredService<RoleForm>()));
 
+        var navigationItems = new[] { inventory, sales, purchases, administration };
+        foreach (var navigationItem in navigationItems)
+            navigationItem.MouseEnter += (_, _) => navigationItem.ShowDropDown();
+
         menu.Items.AddRange([
             new ToolStripMenuItem("Inicio", null, (_, _) => ShowDashboard()),
             inventory,
@@ -60,7 +73,17 @@ public class MainForm : Form
         ]);
 
         MainMenuStrip = menu;
-        Controls.Add(menu);
+
+        var navigationBar = new ModernGroupBox
+        {
+            Dock = DockStyle.Top,
+            Height = 48,
+            BorderRadius = 12,
+            Padding = new Padding(4, 4, 4, 4),
+            Margin = new Padding(8, 6, 8, 0)
+        };
+        navigationBar.Controls.Add(menu);
+        Controls.Add(navigationBar);
 
         contentPanel.Dock = DockStyle.Fill;
         contentPanel.Padding = new Padding(20);
@@ -75,6 +98,8 @@ public class MainForm : Form
         contentPanel.Controls.Clear();
         dashboardPanel.Controls.Clear();
         dashboardPanel.Dock = DockStyle.Fill;
+        dashboardPanel.BackColor = Color.FromArgb(248, 250, 252);
+        dashboardPanel.AutoScroll = true;
 
         DashboardSummary? summaryData = null;
         string? loadError = null;
@@ -88,39 +113,9 @@ public class MainForm : Form
             loadError = ex.GetBaseException().Message;
         }
 
-        var title = new Label { Text = "Dashboard", AutoSize = true, Location = new Point(10, 10) };
-        var description = new Label { Text = "Resumen general de PharmaDesk", AutoSize = true, Location = new Point(10, 45) };
-
-        var summary = new GroupBox { Text = "Resumen", Location = new Point(10, 80), Size = new Size(500, 180) };
-        summary.Controls.Add(new Label
-        {
-            Text = $"Total vendido hoy: {summaryData?.TotalSalesToday.ToString("C2") ?? "No disponible"}",
-            AutoSize = true,
-            Location = new Point(20, 30)
-        });
-        summary.Controls.Add(new Label
-        {
-            Text = $"Productos registrados: {summaryData?.ActiveProductCount.ToString() ?? "No disponible"}",
-            AutoSize = true,
-            Location = new Point(20, 60)
-        });
-        summary.Controls.Add(new Label
-        {
-            Text = $"Productos con stock bajo: {summaryData?.LowStockProductCount.ToString() ?? "No disponible"}",
-            AutoSize = true,
-            Location = new Point(20, 90)
-        });
-        summary.Controls.Add(new Label
-        {
-            Text = $"Estado de caja: {(summaryData is null ? "No disponible" : summaryData.HasOpenCashRegister ? "Abierta" : "Cerrada")}",
-            AutoSize = true,
-            Location = new Point(20, 120)
-        });
-        var refreshButton = new Button { Text = "Actualizar", AutoSize = true, Location = new Point(20, 145) };
-        refreshButton.Click += (_, _) => ShowDashboard();
-        summary.Controls.Add(refreshButton);
-
-        var alerts = new GroupBox { Text = "Alertas del sistema", Location = new Point(10, 280), Size = new Size(500, 140) };
+        var displayName = string.IsNullOrWhiteSpace(currentUser.Nombre)
+            ? currentUser.Usuario
+            : currentUser.Nombre.Trim();
         var alertText = loadError is not null
             ? $"- No se pudo cargar el resumen desde la base de datos.\n- {loadError}"
             : string.Join(
@@ -134,24 +129,117 @@ public class MainForm : Form
                 summaryData.HasOpenCashRegister
                     ? "- La caja del usuario está abierta."
                     : "- La caja del usuario está cerrada.");
-        alerts.Controls.Add(new Label
+
+        var layout = new TableLayoutPanel
         {
-            Text = alertText,
-            AutoSize = true,
-            Location = new Point(20, 30)
+            Dock = DockStyle.Fill,
+            BackColor = Color.Transparent,
+            ColumnCount = 1,
+            RowCount = 4,
+            Padding = new Padding(4),
+            AutoSize = false
+        };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 142));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+
+        var header = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent, Margin = new Padding(0, 0, 0, 8) };
+        header.Controls.Add(new ModernLabel { Text = "Dashboard", IsTitle = true, Font = new Font("Segoe UI", 18F, FontStyle.Bold), Location = new Point(0, 0) });
+        header.Controls.Add(new ModernLabel
+        {
+            Text = $"Bienvenido, {displayName}. A continuación, el resumen general de PharmaDesk.",
+            Location = new Point(2, 48),
+            AutoSize = true
         });
+        layout.Controls.Add(header, 0, 0);
 
-        var shortcuts = new GroupBox { Text = "Accesos rápidos", Location = new Point(540, 80), Size = new Size(300, 180) };
-        var productsButton = new Button { Text = "Productos", AutoSize = true, Location = new Point(20, 30) };
+        var metrics = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            BackColor = Color.Transparent,
+            ColumnCount = 4,
+            RowCount = 1,
+            Margin = new Padding(0, 0, 0, 12)
+        };
+        for (var i = 0; i < 4; i++)
+            metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
+
+        metrics.Controls.Add(CreateMetricCard("Ventas de hoy", summaryData?.TotalSalesToday.ToString("C2") ?? "No disponible", Color.FromArgb(20, 184, 166)), 0, 0);
+        metrics.Controls.Add(CreateMetricCard("Productos activos", summaryData?.ActiveProductCount.ToString() ?? "No disponible", Color.FromArgb(16, 185, 129)), 1, 0);
+        metrics.Controls.Add(CreateMetricCard("Stock bajo", summaryData?.LowStockProductCount.ToString() ?? "No disponible", Color.FromArgb(239, 68, 68)), 2, 0);
+        metrics.Controls.Add(CreateMetricCard("Estado de caja", summaryData is null ? "No disponible" : summaryData.HasOpenCashRegister ? "Abierta" : "Cerrada", Color.FromArgb(14, 165, 233)), 3, 0);
+        layout.Controls.Add(metrics, 0, 1);
+
+        var lowerLayout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            BackColor = Color.Transparent,
+            ColumnCount = 2,
+            RowCount = 1,
+            Margin = new Padding(0)
+        };
+        lowerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65));
+        lowerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35));
+
+        var alerts = new ModernGroupBox { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 12, 0) };
+        alerts.Controls.Add(new ModernLabel { Text = "Alertas del sistema", IsTitle = true, Location = new Point(18, 16) });
+        alerts.Controls.Add(new ModernLabel { Text = alertText, AutoSize = false, Dock = DockStyle.Fill, Padding = new Padding(18, 52, 18, 12) });
+        lowerLayout.Controls.Add(alerts, 0, 0);
+
+        var shortcutsHost = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent, Margin = new Padding(0) };
+        var shortcuts = new ModernGroupBox { Dock = DockStyle.Top, Height = 236, Margin = new Padding(0) };
+        shortcuts.Controls.Add(new ModernLabel { Text = "Accesos rápidos", IsTitle = true, Location = new Point(18, 16) });
+        var shortcutLayout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Top,
+            Height = 190,
+            BackColor = Color.Transparent,
+            ColumnCount = 1,
+            RowCount = 3,
+            Padding = new Padding(18, 52, 18, 10)
+        };
+        for (var i = 0; i < 3; i++)
+            shortcutLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+
+        var shortcutFont = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        var productsButton = new ModernButton { Text = "Productos", Font = shortcutFont, Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 6) };
         productsButton.Click += (_, _) => OpenForm(services.GetRequiredService<ProductForm>());
-        var categoriesButton = new Button { Text = "Categorías", AutoSize = true, Location = new Point(20, 70) };
-        categoriesButton.Click += (_, _) => OpenForm(services.GetRequiredService<CategoryForm>());
-        var presentationsButton = new Button { Text = "Presentaciones", AutoSize = true, Location = new Point(20, 110) };
-        presentationsButton.Click += (_, _) => OpenForm(services.GetRequiredService<PresentationForm>());
-        shortcuts.Controls.AddRange([productsButton, categoriesButton, presentationsButton]);
+        var cashRegisterButton = new ModernButton { Text = "Caja", Font = shortcutFont, Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 6) };
+        cashRegisterButton.Click += (_, _) => OpenForm(new CashRegisterForms(currentUser.ID_Usuario));
+        var salesButton = new ModernButton { Text = "Ventas", Variant = ButtonVariant.Success, Font = shortcutFont, Dock = DockStyle.Fill };
+        salesButton.Click += (_, _) => OpenForm(new VentasForm(currentUser.ID_Usuario));
+        shortcutLayout.Controls.Add(productsButton, 0, 0);
+        shortcutLayout.Controls.Add(cashRegisterButton, 0, 1);
+        shortcutLayout.Controls.Add(salesButton, 0, 2);
+        shortcuts.Controls.Add(shortcutLayout);
+        shortcutsHost.Controls.Add(shortcuts);
+        lowerLayout.Controls.Add(shortcutsHost, 1, 0);
+        layout.Controls.Add(lowerLayout, 0, 2);
 
-        dashboardPanel.Controls.AddRange([title, description, summary, alerts, shortcuts]);
+        var refreshButton = new ModernButton { Text = "Actualizar", Variant = ButtonVariant.Secondary, Size = new Size(110, 32), Anchor = AnchorStyles.Right };
+        refreshButton.Click += (_, _) => ShowDashboard();
+        layout.Controls.Add(refreshButton, 0, 3);
+
+        dashboardPanel.Controls.Add(layout);
         contentPanel.Controls.Add(dashboardPanel);
+    }
+
+    private static ModernGroupBox CreateMetricCard(string title, string value, Color accentColor)
+    {
+        var card = new ModernGroupBox { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 10, 0) };
+        card.Controls.Add(new Panel { BackColor = accentColor, Dock = DockStyle.Top, Height = 4 });
+        card.Controls.Add(new ModernLabel { Text = title, Location = new Point(20, 18) });
+        card.Controls.Add(new Label
+        {
+            Text = value,
+            AutoSize = true,
+            Location = new Point(20, 48),
+            Font = new Font("Segoe UI", 16F, FontStyle.Bold),
+            ForeColor = accentColor
+        });
+        return card;
     }
 
     private void OpenForm(Form form)

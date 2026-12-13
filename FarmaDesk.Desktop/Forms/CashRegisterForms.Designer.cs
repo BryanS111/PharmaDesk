@@ -29,18 +29,18 @@
         private void InitializeComponent()
         {
             label2 = new Label();
-            cmbUsuario = new ComboBox();
+            cmbUsuario = new FarmaDesk.Desktop.UI.ModernComboBox();
             label1 = new Label();
             dtpFechaApertura = new DateTimePicker();
-            txtMontoInicial = new TextBox();
+            txtMontoInicial = new FarmaDesk.Desktop.UI.ModernTextBox();
             label3 = new Label();
-            cmbEstado = new ComboBox();
+            cmbEstado = new FarmaDesk.Desktop.UI.ModernComboBox();
             label7 = new Label();
             dtpFechaCierre = new DateTimePicker();
             label4 = new Label();
-            txtMontoFinal = new TextBox();
+            txtMontoFinal = new FarmaDesk.Desktop.UI.ModernTextBox();
             label5 = new Label();
-            dgvProductos = new DataGridView();
+            dgvProductos = new FarmaDesk.Desktop.UI.ModernDataGridView();
             ID = new DataGridViewTextBoxColumn();
             Usuario = new DataGridViewTextBoxColumn();
             Apertura = new DataGridViewTextBoxColumn();
@@ -48,8 +48,8 @@
             MontoInicial = new DataGridViewTextBoxColumn();
             MontoFinal = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
-            btnGuardar = new Button();
-            btnNuevo = new Button();
+            btnGuardar = new FarmaDesk.Desktop.UI.ModernButton();
+            btnNuevo = new FarmaDesk.Desktop.UI.ModernButton();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
             SuspendLayout();
             // 
@@ -98,7 +98,7 @@
             txtMontoInicial.Location = new Point(36, 94);
             txtMontoInicial.Margin = new Padding(2);
             txtMontoInicial.Name = "txtMontoInicial";
-            txtMontoInicial.PlaceholderText = "0.00";
+            txtMontoInicial.Placeholder = "0.00";
             txtMontoInicial.Size = new Size(192, 23);
             txtMontoInicial.TabIndex = 11;
             // 
@@ -157,7 +157,7 @@
             txtMontoFinal.Location = new Point(318, 152);
             txtMontoFinal.Margin = new Padding(2);
             txtMontoFinal.Name = "txtMontoFinal";
-            txtMontoFinal.PlaceholderText = "0.00";
+            txtMontoFinal.Placeholder = "0.00";
             txtMontoFinal.Size = new Size(192, 23);
             txtMontoFinal.TabIndex = 19;
             // 
@@ -270,20 +270,20 @@
 
         #endregion
         private Label label2;
-        private ComboBox cmbUsuario;
+        private FarmaDesk.Desktop.UI.ModernComboBox cmbUsuario;
         private Label label1;
         private DateTimePicker dtpFechaApertura;
-        private TextBox txtMontoInicial;
+        private FarmaDesk.Desktop.UI.ModernTextBox txtMontoInicial;
         private Label label3;
-        private ComboBox cmbEstado;
+        private FarmaDesk.Desktop.UI.ModernComboBox cmbEstado;
         private Label label7;
         private DateTimePicker dtpFechaCierre;
         private Label label4;
-        private TextBox txtMontoFinal;
+        private FarmaDesk.Desktop.UI.ModernTextBox txtMontoFinal;
         private Label label5;
-        private DataGridView dgvProductos;
-        private Button btnGuardar;
-        private Button btnNuevo;
+        private FarmaDesk.Desktop.UI.ModernDataGridView dgvProductos;
+        private FarmaDesk.Desktop.UI.ModernButton btnGuardar;
+        private FarmaDesk.Desktop.UI.ModernButton btnNuevo;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn Usuario;
         private DataGridViewTextBoxColumn Apertura;
