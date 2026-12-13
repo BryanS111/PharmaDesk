@@ -32,6 +32,7 @@ partial class CompraForm
         dCantidad = new DataGridViewTextBoxColumn();
         dPrecio = new DataGridViewTextBoxColumn();
         dSubtotal = new DataGridViewTextBoxColumn();
+        dEliminar = new DataGridViewImageColumn();
         dgvCompras = new ModernDataGridView();
         hId = new DataGridViewTextBoxColumn();
         hProveedor = new DataGridViewTextBoxColumn();
@@ -50,9 +51,9 @@ partial class CompraForm
         ((System.ComponentModel.ISupportInitialize)dgvDetalle).BeginInit();
         ((System.ComponentModel.ISupportInitialize)dgvCompras).BeginInit();
         SuspendLayout();
-        // 
+        //
         // cmbProveedor
-        // 
+        //
         cmbProveedor.BackColor = Color.White;
         cmbProveedor.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbProveedor.FlatStyle = FlatStyle.Flat;
@@ -219,7 +220,7 @@ partial class CompraForm
         dgvDetalle.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         dgvDetalle.ColumnHeadersHeight = 34;
         dgvDetalle.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        dgvDetalle.Columns.AddRange(new DataGridViewColumn[] { dProducto, dPresentacion, dUnidades, dCantidad, dPrecio, dSubtotal });
+        dgvDetalle.Columns.AddRange(new DataGridViewColumn[] { dProducto, dPresentacion, dUnidades, dCantidad, dPrecio, dSubtotal, dEliminar });
         dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
         dataGridViewCellStyle3.BackColor = Color.White;
         dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
@@ -274,9 +275,21 @@ partial class CompraForm
         dSubtotal.HeaderText = "Subtotal";
         dSubtotal.Name = "dSubtotal";
         dSubtotal.ReadOnly = true;
-        // 
+        //
+        // dEliminar
+        //
+        dEliminar.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        dEliminar.HeaderText = "";
+        dEliminar.Image = Properties.Resources.eliminar;
+        dEliminar.ImageLayout = DataGridViewImageCellLayout.Zoom;
+        dEliminar.MinimumWidth = 35;
+        dEliminar.Name = "dEliminar";
+        dEliminar.ReadOnly = true;
+        dEliminar.Resizable = DataGridViewTriState.False;
+        dEliminar.Width = 42;
+        //
         // dgvCompras
-        // 
+        //
         dgvCompras.AllowUserToAddRows = false;
         dgvCompras.AllowUserToDeleteRows = false;
         dgvCompras.AllowUserToResizeRows = false;
@@ -464,5 +477,5 @@ partial class CompraForm
         ResumeLayout(false);
         PerformLayout();
     }
-    private ModernComboBox cmbProveedor, cmbProducto, cmbPresentacion; private DateTimePicker dtpFecha; private ModernTextBox txtCantidad, txtPrecio, txtObservaciones; private ModernButton btnAgregar, btnQuitar, btnGuardar, btnLimpiar; private ModernDataGridView dgvDetalle, dgvCompras; private Label lblTotal, lblTitulo, lblProveedor, lblFecha, lblProducto, lblPresentacion, lblCantidad, lblPrecio, lblObservaciones; private DataGridViewTextBoxColumn dProducto, dPresentacion, dUnidades, dCantidad, dPrecio, dSubtotal, hId, hProveedor, hFecha, hTotal, hNotas;
+    private ModernComboBox cmbProveedor, cmbProducto, cmbPresentacion; private DateTimePicker dtpFecha; private ModernTextBox txtCantidad, txtPrecio, txtObservaciones; private ModernButton btnAgregar, btnQuitar, btnGuardar, btnLimpiar; private ModernDataGridView dgvDetalle, dgvCompras; private Label lblTotal, lblTitulo, lblProveedor, lblFecha, lblProducto, lblPresentacion, lblCantidad, lblPrecio, lblObservaciones; private DataGridViewTextBoxColumn dProducto, dPresentacion, dUnidades, dCantidad, dPrecio, dSubtotal; private DataGridViewImageColumn dEliminar; private DataGridViewTextBoxColumn hId, hProveedor, hFecha, hTotal, hNotas;
 }

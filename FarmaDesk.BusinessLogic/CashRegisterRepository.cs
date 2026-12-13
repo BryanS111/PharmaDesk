@@ -10,6 +10,24 @@ public class CashRegisterRepository
     public CashRegisterRepository(AppDBContext context) => this.context = context;
     public List<User> GetUsers() => context.Usuarios.AsNoTracking().OrderBy(u => u.Nombre).ToList();
     public List<CashRegister> GetAll() => context.Cajas.Include(c => c.User).Include(c => c.Estado).AsNoTracking().OrderByDescending(c => c.Fecha_Apertura).ToList();
+    public CashRegister? GetOpenByUser(int userId) => context.Cajas
+        .Include(c => c.User)
+        .Include(c => c.Estado)
+        .AsNoTracking()
+        .FirstOrDefault(c => c.ID_Usuario == userId && c.Fecha_Cierre == null);
+
+    public decimal GetExpectedCashAmount(int cashRegisterId)
+    {
+        var initialAmount = context.Cajas
+            .Where(cash => cash.ID_Caja == cashRegisterId)
+            .Select(cash => (decimal?)cash.Monto_Inicial)
+            .SingleOrDefault() ?? 0m;
+        var salesTotal = context.Ventas
+            .Where(sale => sale.ID_Caja == cashRegisterId)
+            .Select(sale => (decimal?)sale.Total)
+            .Sum() ?? 0m;
+        return initialAmount + salesTotal;
+    }
 
     public int Open(int userId, decimal initialAmount)
     {

@@ -33,7 +33,16 @@ namespace FarmaDesk.Desktop.UI
 
         public static Color ParentColor(Control c)
         {
-            return c.Parent != null ? c.Parent.BackColor : SystemColors.Control;
+            var parent = c.Parent;
+            while (parent != null)
+            {
+                if (parent.BackColor != Color.Transparent && parent.BackColor.A > 0)
+                    return parent.BackColor;
+
+                parent = parent.Parent;
+            }
+
+            return SystemColors.Control;
         }
     }
 
@@ -71,6 +80,7 @@ namespace FarmaDesk.Desktop.UI
             FlatAppearance.BorderSize = 0;
             FlatAppearance.MouseOverBackColor = Color.Transparent;
             FlatAppearance.MouseDownBackColor = Color.Transparent;
+            UseVisualStyleBackColor = false;
             Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             Cursor = Cursors.Hand;
             Size = new Size(104, 34);
@@ -98,6 +108,9 @@ namespace FarmaDesk.Desktop.UI
                     ForeColor = Color.FromArgb(30, 41, 59);
                     break;
             }
+
+            FlatAppearance.BorderSize = 0;
+            FlatAppearance.BorderColor = BackColor;
         }
 
         protected override void OnMouseEnter(EventArgs e) { _isHovered = true; Invalidate(); base.OnMouseEnter(e); }
@@ -163,7 +176,7 @@ namespace FarmaDesk.Desktop.UI
     public class ModernTextBox : Panel
     {
         private readonly TextBox _inner = new TextBox();
-        private readonly Color _borderColor = Color.FromArgb(203, 213, 225);
+        private readonly Color _borderColor = Color.FromArgb(178, 192, 208);
         private readonly Color _focusColor = Color.FromArgb(20, 184, 166);
         private bool _focused = false;
         private string _placeholder = "";
@@ -225,11 +238,13 @@ namespace FarmaDesk.Desktop.UI
             SetStyle(ControlStyles.AllPaintingInWmPaint |
                      ControlStyles.UserPaint |
                      ControlStyles.OptimizedDoubleBuffer |
-                     ControlStyles.ResizeRedraw, true);
+                     ControlStyles.ResizeRedraw |
+                     ControlStyles.SupportsTransparentBackColor, true);
 
             BackColor = Color.White;
-            Padding = new Padding(10, 6, 10, 6);
-            Size = new Size(180, 30);
+            Padding = new Padding(10, 5, 10, 5);
+            MinimumSize = new Size(0, 32);
+            Size = new Size(180, 32);
 
             _inner.BorderStyle = BorderStyle.None;
             _inner.Dock = DockStyle.Fill;
@@ -263,7 +278,7 @@ namespace FarmaDesk.Desktop.UI
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
             float penWidth = _focused ? 1.6f : 1f;
-            var rect = new RectangleF(0.5f, 0.5f, Width - 2f, Height - 2f);
+            var rect = new RectangleF(0.75f, 0.75f, Width - 1.5f, Height - 1.5f);
 
             using (var path = UiHelper.RoundedPath(rect, _borderRadius))
             using (var fill = new SolidBrush(Color.White))
@@ -273,6 +288,7 @@ namespace FarmaDesk.Desktop.UI
                 g.DrawPath(pen, path);
             }
         }
+
     }
 
     // 4. COMBOBOX LIMPIO
@@ -291,18 +307,80 @@ namespace FarmaDesk.Desktop.UI
     // 5. TARJETA / GROUPBOX MODERNO
     public class ModernGroupBox : Panel
     {
+        private int _borderRadius = 10;
+
+        [Category("Apariencia Moderna")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public int BorderRadius
+        {
+            get => _borderRadius;
+            set { _borderRadius = Math.Max(0, value); Invalidate(); }
+        }
+
         public ModernGroupBox()
         {
-            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.UserPaint |
+                     ControlStyles.AllPaintingInWmPaint |
+                     ControlStyles.OptimizedDoubleBuffer |
+                     ControlStyles.ResizeRedraw, true);
             BackColor = Color.White;
             Padding = new Padding(12);
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            base.OnPaint(e);
-            using (Pen pen = new Pen(Color.FromArgb(226, 232, 240), 1f))
-                e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+            var g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            g.Clear(UiHelper.ParentColor(this));
+
+            var rect = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
+            using var path = UiHelper.RoundedPath(rect, _borderRadius);
+            using var fill = new SolidBrush(Color.White);
+            using var pen = new Pen(Color.FromArgb(226, 232, 240), 1f);
+            g.FillPath(fill, path);
+            g.DrawPath(pen, path);
+        }
+    }
+
+    internal sealed class ModernMenuColorTable : ProfessionalColorTable
+    {
+        private static readonly Color BorderColor = Color.FromArgb(226, 232, 240);
+        private static readonly Color HoverColor = Color.FromArgb(241, 245, 249);
+
+        public override Color MenuBorder => BorderColor;
+        public override Color MenuItemBorder => Color.Transparent;
+        public override Color MenuItemSelected => HoverColor;
+        public override Color MenuItemSelectedGradientBegin => HoverColor;
+        public override Color MenuItemSelectedGradientEnd => HoverColor;
+        public override Color ToolStripBorder => BorderColor;
+        public override Color ToolStripDropDownBackground => Color.White;
+    }
+
+    public sealed class ModernMenuRenderer : ToolStripProfessionalRenderer
+    {
+        private static readonly Color HoverBackColor = Color.FromArgb(241, 245, 249);
+        private static readonly Color HoverBorderColor = Color.FromArgb(226, 232, 240);
+
+        public ModernMenuRenderer()
+            : base(new ModernMenuColorTable())
+        {
+        }
+
+        protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+        {
+            if (!e.Item.Selected)
+                return;
+
+            var g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            var rect = e.Item.Bounds;
+            rect.Inflate(-2, -2);
+            using var path = UiHelper.RoundedPath(rect, 7);
+            using var fill = new SolidBrush(HoverBackColor);
+            using var pen = new Pen(HoverBorderColor, 1f);
+            g.FillPath(fill, path);
+            g.DrawPath(pen, path);
         }
     }
 

@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            dataGrid_Presentacion = new DataGridView();
+            dataGrid_Presentacion = new FarmaDesk.Desktop.UI.ModernDataGridView();
             ID = new DataGridViewTextBoxColumn();
             Nombre = new DataGridViewTextBoxColumn();
             Apellido = new DataGridViewTextBoxColumn();
@@ -36,22 +36,22 @@
             Documento = new DataGridViewTextBoxColumn();
             Direccion = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
-            btnEliminar = new Button();
-            btnLimpiar = new Button();
-            btnGuardar = new Button();
-            btnNuevo = new Button();
+            btnEliminar = new FarmaDesk.Desktop.UI.ModernButton();
+            btnLimpiar = new FarmaDesk.Desktop.UI.ModernButton();
+            btnGuardar = new FarmaDesk.Desktop.UI.ModernButton();
+            btnNuevo = new FarmaDesk.Desktop.UI.ModernButton();
             label5 = new Label();
-            textBox1 = new TextBox();
+            textBox1 = new FarmaDesk.Desktop.UI.ModernTextBox();
             label4 = new Label();
             label3 = new Label();
-            textPresentacion = new TextBox();
-            txtProducto = new TextBox();
+            textPresentacion = new FarmaDesk.Desktop.UI.ModernTextBox();
+            txtProducto = new FarmaDesk.Desktop.UI.ModernTextBox();
             label2 = new Label();
             label1 = new Label();
-            textBox2 = new TextBox();
-            txtDireccion = new TextBox();
+            textBox2 = new FarmaDesk.Desktop.UI.ModernTextBox();
+            txtDireccion = new FarmaDesk.Desktop.UI.ModernTextBox();
             label6 = new Label();
-            cmbEstado = new ComboBox();
+            cmbEstado = new FarmaDesk.Desktop.UI.ModernComboBox();
             label7 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGrid_Presentacion).BeginInit();
             SuspendLayout();
@@ -231,7 +231,6 @@
             // 
             txtDireccion.Location = new Point(36, 198);
             txtDireccion.Margin = new Padding(2);
-            txtDireccion.Multiline = true;
             txtDireccion.Name = "txtDireccion";
             txtDireccion.Size = new Size(373, 69);
             txtDireccion.TabIndex = 41;
@@ -297,21 +296,21 @@
 
         #endregion
 
-        private DataGridView dataGrid_Presentacion;
-        private Button btnEliminar;
-        private Button btnLimpiar;
-        private Button btnGuardar;
-        private Button btnNuevo;
+        private FarmaDesk.Desktop.UI.ModernDataGridView dataGrid_Presentacion;
+        private FarmaDesk.Desktop.UI.ModernButton btnEliminar;
+        private FarmaDesk.Desktop.UI.ModernButton btnLimpiar;
+        private FarmaDesk.Desktop.UI.ModernButton btnGuardar;
+        private FarmaDesk.Desktop.UI.ModernButton btnNuevo;
         private Label label5;
-        private TextBox textBox1;
+        private FarmaDesk.Desktop.UI.ModernTextBox textBox1;
         private Label label4;
         private Label label3;
-        private TextBox textPresentacion;
-        private TextBox txtProducto;
+        private FarmaDesk.Desktop.UI.ModernTextBox textPresentacion;
+        private FarmaDesk.Desktop.UI.ModernTextBox txtProducto;
         private Label label2;
         private Label label1;
-        private TextBox textBox2;
-        private TextBox txtDireccion;
+        private FarmaDesk.Desktop.UI.ModernTextBox textBox2;
+        private FarmaDesk.Desktop.UI.ModernTextBox txtDireccion;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn Nombre;
         private DataGridViewTextBoxColumn Apellido;
@@ -319,7 +318,7 @@
         private DataGridViewTextBoxColumn Documento;
         private DataGridViewTextBoxColumn Direccion;
         private Label label6;
-        private ComboBox cmbEstado;
+        private FarmaDesk.Desktop.UI.ModernComboBox cmbEstado;
         private Label label7;
         private DataGridViewTextBoxColumn Estado;
     }
