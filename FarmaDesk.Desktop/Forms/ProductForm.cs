@@ -25,7 +25,7 @@ public partial class ProductForm : Form
         btnLimpiar.Click += (_, _) => ClearForm();
         btnGuardar.Click += btnGuardar_Click;
         btnEliminar.Click += btnEliminar_Click;
-        dgvProductos.CellClick += dgvProductos_CellClick;
+        dgvProductos.CellContentClick += dgvProductos_CellClick;
         txtBuscar.TextChanged += (_, _) => LoadProducts();
         btnEliminar.Enabled = false;
     }
@@ -74,11 +74,33 @@ public partial class ProductForm : Form
         Stock.DataPropertyName = "Stock";
         dgvProductos.AutoGenerateColumns = false;
         dgvProductos.DataSource = products;
+        AgregarIconos();
+    }
+
+    private void AgregarIconos()
+    {
+        if (dgvProductos.Columns.Contains("colEditar")) return;
+
+        var colEditar = new DataGridViewImageColumn();
+        colEditar.Name = "colEditar";
+        colEditar.HeaderText = "";
+        colEditar.Image = Properties.Resources.editar;
+        dgvProductos.Columns.Add(colEditar);
+
+        var colEliminar = new DataGridViewImageColumn();
+        colEliminar.Name = "colEliminar";
+        colEliminar.HeaderText = "";
+        colEliminar.Image = Properties.Resources.eliminar;
+        dgvProductos.Columns.Add(colEliminar);
     }
 
     private void dgvProductos_CellClick(object? sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0) return;
+        if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+        var columnName = dgvProductos.Columns[e.ColumnIndex].Name;
+        if (columnName != "colEditar" && columnName != "colEliminar") return;
+
         var value = dgvProductos.Rows[e.RowIndex].Cells[nameof(ID)].Value;
         if (value is null || !int.TryParse(value.ToString(), out var id)) return;
 
@@ -86,12 +108,19 @@ public partial class ProductForm : Form
         if (product is null) return;
 
         selectedProductId = product.ID_Producto;
-        txtNombre.Text = product.Producto;
-        txtDescripcion.Text = product.Descripcion ?? string.Empty;
-        cmbCategoria.SelectedValue = product.ID_Categoria;
-        numStockMinimo.Value = product.Stock_Minimo;
-        cmbEstado.SelectedValue = product.ID_Estado;
-        btnEliminar.Enabled = true;
+
+        if (columnName == "colEditar")
+        {
+            txtNombre.Text = product.Producto;
+            txtDescripcion.Text = product.Descripcion ?? string.Empty;
+            cmbCategoria.SelectedValue = product.ID_Categoria;
+            numStockMinimo.Value = product.Stock_Minimo;
+            cmbEstado.SelectedValue = product.ID_Estado;
+            btnEliminar.Enabled = true;
+            return;
+        }
+
+        btnEliminar_Click(sender, e);
     }
 
     private void btnGuardar_Click(object? sender, EventArgs e)
