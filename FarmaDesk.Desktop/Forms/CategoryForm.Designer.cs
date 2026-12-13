@@ -40,15 +40,15 @@ namespace FarmaDesk.Desktop.Forms
             btnNuevo = new ModernButton();
             btnGuardar = new ModernButton();
             dataGrid_Categoria = new DataGridView();
-            label1 = new Label();
-            cmbEstado = new ModernComboBox();
-            label2 = new Label();
             Id = new DataGridViewTextBoxColumn();
             Categoria = new DataGridViewTextBoxColumn();
             Descripcion = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
             edit = new DataGridViewImageColumn();
             delete = new DataGridViewImageColumn();
+            label1 = new Label();
+            cmbEstado = new ModernComboBox();
+            label2 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGrid_Categoria).BeginInit();
             SuspendLayout();
             // 
@@ -78,11 +78,14 @@ namespace FarmaDesk.Desktop.Forms
             txtCategoria.BorderRadius = 7;
             txtCategoria.Location = new Point(203, 112);
             txtCategoria.Margin = new Padding(2);
+            txtCategoria.Multiline = false;
             txtCategoria.Name = "txtCategoria";
             txtCategoria.Padding = new Padding(10, 7, 10, 7);
+            txtCategoria.PasswordChar = '\0';
             txtCategoria.Placeholder = "";
             txtCategoria.Size = new Size(406, 26);
             txtCategoria.TabIndex = 4;
+            txtCategoria.UseSystemPasswordChar = false;
             // 
             // textDescripcion
             // 
@@ -90,11 +93,14 @@ namespace FarmaDesk.Desktop.Forms
             textDescripcion.BorderRadius = 7;
             textDescripcion.Location = new Point(203, 169);
             textDescripcion.Margin = new Padding(2);
+            textDescripcion.Multiline = false;
             textDescripcion.Name = "textDescripcion";
             textDescripcion.Padding = new Padding(10, 7, 10, 7);
+            textDescripcion.PasswordChar = '\0';
             textDescripcion.Placeholder = "";
             textDescripcion.Size = new Size(406, 26);
             textDescripcion.TabIndex = 5;
+            textDescripcion.UseSystemPasswordChar = false;
             // 
             // btnNuevo
             // 
@@ -127,7 +133,6 @@ namespace FarmaDesk.Desktop.Forms
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = false;
             btnGuardar.Variant = ButtonVariant.Success;
-            // 
             // 
             // dataGrid_Categoria
             // 
@@ -168,44 +173,6 @@ namespace FarmaDesk.Desktop.Forms
             dataGrid_Categoria.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGrid_Categoria.Size = new Size(732, 243);
             dataGrid_Categoria.TabIndex = 21;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.FromArgb(15, 23, 42);
-            label1.Location = new Point(216, 37);
-            label1.Name = "label1";
-            label1.Size = new Size(482, 30);
-            label1.TabIndex = 22;
-            label1.Text = "GESTIÓN DE CATEGORÍAS DE MEDICAMENTOS ";
-            label1.Click += label1_Click;
-            // 
-            // cmbEstado
-            // 
-            cmbEstado.BackColor = Color.White;
-            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbEstado.FlatStyle = FlatStyle.Flat;
-            cmbEstado.Font = new Font("Segoe UI", 9.5F);
-            cmbEstado.ForeColor = Color.FromArgb(30, 41, 59);
-            cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(203, 212);
-            cmbEstado.Margin = new Padding(2);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.Size = new Size(154, 25);
-            cmbEstado.TabIndex = 24;
-            cmbEstado.SelectedIndexChanged += cmbEstado_SelectedIndexChanged;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.ForeColor = Color.FromArgb(71, 85, 105);
-            label2.Location = new Point(110, 215);
-            label2.Margin = new Padding(2, 0, 2, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(48, 17);
-            label2.TabIndex = 23;
-            label2.Text = "Estado";
             // 
             // Id
             // 
@@ -257,6 +224,44 @@ namespace FarmaDesk.Desktop.Forms
             delete.Resizable = DataGridViewTriState.False;
             delete.Width = 40;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.FromArgb(15, 23, 42);
+            label1.Location = new Point(216, 37);
+            label1.Name = "label1";
+            label1.Size = new Size(482, 30);
+            label1.TabIndex = 22;
+            label1.Text = "GESTIÓN DE CATEGORÍAS DE MEDICAMENTOS ";
+            label1.Click += label1_Click;
+            // 
+            // cmbEstado
+            // 
+            cmbEstado.BackColor = Color.White;
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbEstado.FlatStyle = FlatStyle.Flat;
+            cmbEstado.Font = new Font("Segoe UI", 9.5F);
+            cmbEstado.ForeColor = Color.FromArgb(30, 41, 59);
+            cmbEstado.FormattingEnabled = true;
+            cmbEstado.Location = new Point(203, 212);
+            cmbEstado.Margin = new Padding(2);
+            cmbEstado.Name = "cmbEstado";
+            cmbEstado.Size = new Size(154, 25);
+            cmbEstado.TabIndex = 24;
+            cmbEstado.SelectedIndexChanged += cmbEstado_SelectedIndexChanged;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.ForeColor = Color.FromArgb(71, 85, 105);
+            label2.Location = new Point(110, 215);
+            label2.Margin = new Padding(2, 0, 2, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(48, 17);
+            label2.TabIndex = 23;
+            label2.Text = "Estado";
+            // 
             // CategoryForm
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
@@ -277,6 +282,7 @@ namespace FarmaDesk.Desktop.Forms
             Name = "CategoryForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Category";
+            Load += CategoryForm_Load_1;
             ((System.ComponentModel.ISupportInitialize)dataGrid_Categoria).EndInit();
             ResumeLayout(false);
             PerformLayout();

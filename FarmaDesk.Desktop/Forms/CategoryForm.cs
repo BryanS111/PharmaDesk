@@ -171,5 +171,10 @@ namespace FarmaDesk.Desktop.Forms
         {
 
         }
+
+        private void CategoryForm_Load_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

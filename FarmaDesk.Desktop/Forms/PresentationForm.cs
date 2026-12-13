@@ -22,7 +22,7 @@ public partial class PresentationForm : Form
         btnLimpiar.Click += (_, _) => ClearForm();
         btnGuardar.Click += btnGuardar_Click;
         btnEliminar.Click += btnEliminar_Click;
-        dataGrid_Presentacion.CellClick += dataGrid_Presentacion_CellClick;
+        dataGrid_Presentacion.CellContentClick += dataGrid_Presentacion_CellClick;
         btnEliminar.Enabled = false;
     }
 
@@ -41,9 +41,9 @@ public partial class PresentationForm : Form
         txtProducto.ValueMember = nameof(ProductoEntity.ID_Producto);
     }
 
-   
-        private void LoadStates()
-        {
+
+    private void LoadStates()
+    {
         cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbEstado.DataSource = stateRepository.GetAll()
             .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)
@@ -51,8 +51,8 @@ public partial class PresentationForm : Form
         cmbEstado.DisplayMember = nameof(EstadoEntity.Estado);
         cmbEstado.ValueMember = nameof(EstadoEntity.ID_Estado);
         cmbEstado.SelectedValue = EstadoIds.Activo;
-          }
-    
+    }
+
 
     private void LoadPresentations()
     {
@@ -76,24 +76,69 @@ public partial class PresentationForm : Form
         Estado.DataPropertyName = "Estado";
         dataGrid_Presentacion.AutoGenerateColumns = false;
         dataGrid_Presentacion.DataSource = presentations;
+        AgregarIconos();
+    }
+
+    private void AgregarIconos()
+    {
+        if (dataGrid_Presentacion.Columns.Contains("colEditar")) return;
+
+        var colEditar = new DataGridViewImageColumn();
+        colEditar.Name = "colEditar";
+        colEditar.HeaderText = "";
+        colEditar.Image = Properties.Resources.editar;
+        dataGrid_Presentacion.Columns.Add(colEditar);
+
+        var colEliminar = new DataGridViewImageColumn();
+        colEliminar.Name = "colEliminar";
+        colEliminar.HeaderText = "";
+        colEliminar.Image = Properties.Resources.eliminar;
+        dataGrid_Presentacion.Columns.Add(colEliminar);
     }
 
     private void dataGrid_Presentacion_CellClick(object? sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0) return;
+        if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+        var columnName = dataGrid_Presentacion.Columns[e.ColumnIndex].Name;
+        if (columnName != "colEditar" && columnName != "colEliminar") return;
+
         var value = dataGrid_Presentacion.Rows[e.RowIndex].Cells[nameof(ID)].Value;
         if (value is null || !int.TryParse(value.ToString(), out var id)) return;
 
         var presentation = presentationRepository.GetById(id);
         if (presentation is null) return;
 
-        selectedPresentationId = presentation.ID_Presentacion;
-        txtProducto.SelectedValue = presentation.ID_Producto;
-        textPresentacion.Text = presentation.Presentacion;
-        textBox1.Text = presentation.Precio_Venta.ToString("0.00");
-        numUnidades.Value = presentation.Unidades_Equivalentes;
-        cmbEstado.SelectedValue = presentation.ID_Estado;
-        btnEliminar.Enabled = true;
+        if (columnName == "colEditar")
+        {
+            selectedPresentationId = presentation.ID_Presentacion;
+            txtProducto.SelectedValue = presentation.ID_Producto;
+            textPresentacion.Text = presentation.Presentacion;
+            textBox1.Text = presentation.Precio_Venta.ToString("0.00");
+            numUnidades.Value = presentation.Unidades_Equivalentes;
+            cmbEstado.SelectedValue = presentation.ID_Estado;
+            btnEliminar.Enabled = true;
+            return;
+        }
+
+        var answer = MessageBox.Show(
+            "El registro no se eliminará físicamente. ¿Desea marcarlo como inactivo?",
+            "Confirmar borrado lógico",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+
+        if (answer != DialogResult.Yes) return;
+
+        try
+        {
+            presentationRepository.Deactivate(presentation.ID_Presentacion);
+            LoadPresentations();
+            ClearForm();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "No se pudo desactivar la presentación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     private void btnGuardar_Click(object? sender, EventArgs e)
@@ -187,4 +232,14 @@ public partial class PresentationForm : Form
     }
 
     private void dataGridView1_CellContentClick(object? sender, DataGridViewCellEventArgs e) { }
+
+    private void PresentationForm_Load_1(object sender, EventArgs e)
+    {
+
+    }
+    private void PresentationForm_Load_2(object sender, EventArgs e)
+    {
+
+    }
 }
+

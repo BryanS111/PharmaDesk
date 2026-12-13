@@ -42,6 +42,24 @@ namespace FarmaDesk.Desktop.Forms
                          }).ToList();
 
             dgvUsuarios.DataSource = query;
+            AgregarIconos();
+        }
+
+        private void AgregarIconos()
+        {
+            if (dgvUsuarios.Columns.Contains("colEditar")) return;
+
+            var colEditar = new DataGridViewImageColumn();
+            colEditar.Name = "colEditar";
+            colEditar.HeaderText = "";
+            colEditar.Image = Properties.Resources.editar;
+            dgvUsuarios.Columns.Add(colEditar);
+
+            var colEliminar = new DataGridViewImageColumn();
+            colEliminar.Name = "colEliminar";
+            colEliminar.HeaderText = "";
+            colEliminar.Image = Properties.Resources.eliminar;
+            dgvUsuarios.Columns.Add(colEliminar);
         }
 
         private void UsuariosForm_Load_1(object sender, EventArgs e)
@@ -52,7 +70,7 @@ namespace FarmaDesk.Desktop.Forms
             cmbRol.DataSource = _servicesRol.GetAll();
             cmbRol.DisplayMember = "Rol";
             cmbRol.ValueMember = "ID_Rol";
-            cmbRol.SelectedIndex = EstadoIds.Activo;
+            if (cmbRol.Items.Count > 0) cmbRol.SelectedIndex = 0;
 
             cmbEstado.DataSource = _servicesEstado.GetAll()
                 .Where(s => s.ID_Estado == EstadoIds.Activo || s.ID_Estado == EstadoIds.Inactivo)
@@ -167,7 +185,10 @@ namespace FarmaDesk.Desktop.Forms
 
         private void dgvUsuarios_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+            var columnName = dgvUsuarios.Columns[e.ColumnIndex].Name;
+            if (columnName != "colEditar" && columnName != "colEliminar") return;
 
             var fila = dgvUsuarios.Rows[e.RowIndex];
             _idSeleccionado = Convert.ToInt32(fila.Cells["Id"].Value);
@@ -175,11 +196,36 @@ namespace FarmaDesk.Desktop.Forms
             var usuario = _services.GetById(_idSeleccionado);
             if (usuario == null) return;
 
-            txtNombre.Text = usuario.Nombre;
-            textUsuario.Text = usuario.Usuario;
-            txtClave.Text = usuario.Clave;
-            cmbRol.SelectedValue = usuario.ID_Rol;
-            cmbEstado.SelectedValue = usuario.ID_Estado;
+            if (columnName == "colEditar")
+            {
+                txtNombre.Text = usuario.Nombre;
+                textUsuario.Text = usuario.Usuario;
+                txtClave.Text = usuario.Clave;
+                cmbRol.SelectedValue = usuario.ID_Rol;
+                cmbEstado.SelectedValue = usuario.ID_Estado;
+                return;
+            }
+
+            var respuesta = MessageBox.Show(
+                "¿Desea desactivar este usuario?",
+                "Confirmar",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (respuesta != DialogResult.Yes) return;
+
+            try
+            {
+                _services.Deactivate(_idSeleccionado);
+                MessageBox.Show("Usuario desactivado correctamente.");
+
+                UpdateGrid();
+                btnLimpiar_Click(sender, e);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
