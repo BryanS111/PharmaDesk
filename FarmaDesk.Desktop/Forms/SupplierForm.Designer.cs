@@ -42,7 +42,8 @@ namespace FarmaDesk.Desktop.Forms
             Estado = new DataGridViewTextBoxColumn();
             NIT = new DataGridViewTextBoxColumn();
             NRC = new DataGridViewTextBoxColumn();
-            btnEliminar = new ModernButton();
+            edit = new DataGridViewImageColumn();
+            delete = new DataGridViewImageColumn();
             btnLimpiar = new ModernButton();
             btnGuardar = new ModernButton();
             btnNuevo = new ModernButton();
@@ -86,7 +87,7 @@ namespace FarmaDesk.Desktop.Forms
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dataGrid_Proveedor.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dataGrid_Proveedor.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGrid_Proveedor.Columns.AddRange(new DataGridViewColumn[] { ID, Proveedor, Telefono, Direccion, Correo, Estado, NIT, NRC });
+            dataGrid_Proveedor.Columns.AddRange(new DataGridViewColumn[] { ID, Proveedor, Telefono, Direccion, Correo, Estado, NIT, NRC, edit, delete });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
@@ -155,20 +156,29 @@ namespace FarmaDesk.Desktop.Forms
             NRC.Name = "NRC";
             NRC.ReadOnly = true;
             // 
-            // btnEliminar
+            // edit
             // 
-            btnEliminar.BackColor = Color.FromArgb(239, 68, 68);
-            btnEliminar.BorderRadius = 8;
-            btnEliminar.FlatStyle = FlatStyle.Flat;
-            btnEliminar.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnEliminar.ForeColor = Color.White;
-            btnEliminar.Location = new Point(800, 220);
-            btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(75, 23);
-            btnEliminar.TabIndex = 40;
-            btnEliminar.Text = "Eliminar";
-            btnEliminar.UseVisualStyleBackColor = false;
-            btnEliminar.Variant = ButtonVariant.Danger;
+            edit.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            edit.HeaderText = "";
+            edit.Image = Properties.Resources.editar;
+            edit.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            edit.MinimumWidth = 35;
+            edit.Name = "edit";
+            edit.ReadOnly = true;
+            edit.Resizable = DataGridViewTriState.False;
+            edit.Width = 40;
+            // 
+            // delete
+            // 
+            delete.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            delete.HeaderText = "";
+            delete.Image = Properties.Resources.eliminar;
+            delete.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            delete.MinimumWidth = 35;
+            delete.Name = "delete";
+            delete.ReadOnly = true;
+            delete.Resizable = DataGridViewTriState.False;
+            delete.Width = 40;
             // 
             // btnLimpiar
             // 
@@ -408,7 +418,6 @@ namespace FarmaDesk.Desktop.Forms
             Controls.Add(textNIT);
             Controls.Add(textCorreo);
             Controls.Add(dataGrid_Proveedor);
-            Controls.Add(btnEliminar);
             Controls.Add(btnLimpiar);
             Controls.Add(btnGuardar);
             Controls.Add(btnNuevo);
@@ -434,7 +443,6 @@ namespace FarmaDesk.Desktop.Forms
         #endregion
 
         private ModernDataGridView dataGrid_Proveedor;
-        private ModernButton btnEliminar;
         private ModernButton btnLimpiar;
         private ModernButton btnGuardar;
         private ModernButton btnNuevo;
@@ -460,6 +468,8 @@ namespace FarmaDesk.Desktop.Forms
         private DataGridViewTextBoxColumn Estado;
         private DataGridViewTextBoxColumn NIT;
         private DataGridViewTextBoxColumn NRC;
+        private DataGridViewImageColumn edit;
+        private DataGridViewImageColumn delete;
         private Label label6;
     }
 }

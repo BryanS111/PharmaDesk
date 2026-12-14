@@ -10,7 +10,7 @@ public partial class SupplierForm : Form
     public SupplierForm()
     {
         InitializeComponent(); ConfigureGrid(); cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList; cmbEstado.Items.AddRange(["ACTIVO", "INACTIVO"]);
-        Load += (_, _) => { LoadSuppliers(); ClearForm(); }; btnNuevo.Click += (_, _) => ClearForm(); btnLimpiar.Click += (_, _) => ClearForm(); btnGuardar.Click += SaveSupplier; btnEliminar.Click += DeactivateSupplier; dataGrid_Proveedor.CellClick += SelectSupplier;
+        Load += (_, _) => { LoadSuppliers(); ClearForm(); }; btnNuevo.Click += (_, _) => ClearForm(); btnLimpiar.Click += (_, _) => ClearForm(); btnGuardar.Click += SaveSupplier; dataGrid_Proveedor.CellContentClick += SupplierGridCellContentClick;
     }
     private static AppDBContext CreateContext() => new AppDBContextFactory().CreateDbContext([]);
     private void ConfigureGrid()
@@ -33,16 +33,33 @@ public partial class SupplierForm : Form
         }
         catch (Exception ex) { ShowError(ex); }
     }
-    private void SelectSupplier(object? sender, DataGridViewCellEventArgs e)
+    private void SupplierGridCellContentClick(object? sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0 || dataGrid_Proveedor.Rows[e.RowIndex].DataBoundItem is not SupplierRow row) return;
-        supplierId = row.ID_Proveedor; txtProveedor.Text = row.Proveedor; txtTelefono.Text = row.Telefono; txtDireccion.Text = row.Direccion; textCorreo.Text = row.Correo; textNIT.Text = row.NIT; txtNRC.Text = row.NRC; cmbEstado.SelectedItem = row.Estado;
+        if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+        if (dataGrid_Proveedor.Rows[e.RowIndex].DataBoundItem is not SupplierRow row) return;
+
+        var columnName = dataGrid_Proveedor.Columns[e.ColumnIndex].Name;
+        if (columnName == "edit")
+        {
+            supplierId = row.ID_Proveedor;
+            txtProveedor.Text = row.Proveedor;
+            txtTelefono.Text = row.Telefono;
+            txtDireccion.Text = row.Direccion;
+            textCorreo.Text = row.Correo;
+            textNIT.Text = row.NIT;
+            txtNRC.Text = row.NRC;
+            cmbEstado.SelectedItem = row.Estado;
+        }
+        else if (columnName == "delete")
+        {
+            DeactivateSupplier(row.ID_Proveedor);
+        }
     }
-    private void DeactivateSupplier(object? sender, EventArgs e)
+
+    private void DeactivateSupplier(int id)
     {
-        if (!supplierId.HasValue) { MessageBox.Show("Seleccione un proveedor para desactivarlo.", "Proveedores", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
         if (MessageBox.Show("¿Desea desactivar el proveedor seleccionado?", "Proveedores", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-        try { using var db = CreateContext(); new SupplierRepository(db).Deactivate(supplierId.Value); LoadSuppliers(); ClearForm(); }
+        try { using var db = CreateContext(); new SupplierRepository(db).Deactivate(id); LoadSuppliers(); ClearForm(); }
         catch (Exception ex) { ShowError(ex); }
     }
     private void ClearForm() { supplierId = null; txtProveedor.Clear(); txtTelefono.Clear(); txtDireccion.Clear(); textCorreo.Clear(); textNIT.Clear(); txtNRC.Clear(); cmbEstado.SelectedItem = "ACTIVO"; dataGrid_Proveedor.ClearSelection(); }
